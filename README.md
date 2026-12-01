@@ -33,7 +33,7 @@ Open `src/config.ts` if these need to change later.
 
 - `gumroadUrl` — Starter Pack checkout. It is `https://mokrooussov.gumroad.com/l/onkodbc`.
 - `gumroadProfileUrl` — where questions go. This site does not publish an email address.
-- `packPrice` — the price shown on the Starter Pack. It is `$19 USD`.
+- `packPrice` — the price shown on the Starter Pack. It is `$2.99 USD`.
 
 Commit and push. Cloudflare publishes the new version after the build finishes.
 

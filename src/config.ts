@@ -20,7 +20,7 @@ export const gumroadProfileUrl = 'https://mokrooussov.gumroad.com';
 export const gumroadUrl = 'https://mokrooussov.gumroad.com/l/onkodbc';
 
 /** Shown on the Starter Pack page and the home page. */
-export const packPrice = '$19 USD';
+export const packPrice = '$2.99 USD';
 
 export const packName = 'Starter Pack';
 
