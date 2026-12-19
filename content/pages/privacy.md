@@ -1,11 +1,11 @@
 ---
 title: "Privacy Policy"
-description: "Privacy notice for this static site: no tracking cookies, no accounts, and no payment card data collected here."
+description: "Privacy notice for this static site: cookieless Cloudflare Web Analytics, no accounts, and no payment card data collected here."
 ---
 
 This notice explains what AI Model & Tool Review Hub does with information. It is written for a simple static website. It is not legal advice.
 
-**Last updated: November 25, 2026.**
+**Last updated: December 19, 2026.**
 
 ## Who we are
 
@@ -13,7 +13,7 @@ The site is published by Ivan. This website does not publish an email address. Q
 
 ## What this website collects
 
-The pages are static files. There is no account, no login, and no comment box. There is no contact form. We do not run analytics or advertising scripts, and we do not set tracking cookies.
+The pages are static files. There is no account, no login, and no comment box. There is no contact form. This site uses Cloudflare Web Analytics, which sets no cookies and does not track you across sites. We do not run advertising scripts, and we do not set tracking cookies.
 
 If you only read the site, we do not ask for your name, your email address, or any payment details.
 
@@ -33,7 +33,7 @@ We do not take payment on this site. If you buy the Starter Pack, checkout happe
 
 ## Cookies and saved preferences
 
-This site does not set analytics cookies or advertising cookies.
+This site does not set analytics cookies or advertising cookies. Cloudflare Web Analytics sets no cookies.
 
 If you use the theme button, your browser stores a light or dark preference on your device (`localStorage`). That value is not sent to us. If you never press the button, we do not store it. Your browser may still keep functional cookies that Cloudflare sets in order to serve the site.
 
@@ -51,7 +51,7 @@ We do not sell personal information. We do not share it for cross-context behavi
 
 ## Changes
 
-If we add analytics, a form, or any other collection later, we will update this page at the same time and change the date above. Affiliate programs often ask for a privacy policy before they approve a site. This page exists so the site can be reviewed for those programs without adding trackers first.
+If we add a form, another analytics tool, or any other collection later, we will update this page at the same time and change the date above. Affiliate programs often ask for a privacy policy before they approve a site.
 
 ## Contact
 
