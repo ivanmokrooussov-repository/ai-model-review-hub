@@ -25,7 +25,7 @@ You do not need a credit card for the free Pages plan. The site does not take pa
 
 The public address is already set in `astro.config.ts` to `https://ai-model-review-hub.pages.dev`. The sitemap, canonical links, and link previews use that address.
 
-The sitemap is created for you at `/sitemap-index.xml`. Search engines are allowed to read the site via `/robots.txt`. There are no tracking scripts.
+The sitemap is created for you at `/sitemap-index.xml`. Search engines are allowed to read the site via `/robots.txt`. This site uses Cloudflare Web Analytics, which sets no cookies and does not track you across sites.
 
 ## Price and Gumroad links
 
@@ -82,4 +82,4 @@ npm run dev
 
 Open the local address it prints, usually `http://localhost:4321`. Run `npm run build` to confirm the site builds. The finished files go in `dist/`, which you do not commit.
 
-The footer says the site has no tracking scripts. If you add analytics later, change that sentence in `src/components/Footer.astro` and update `content/pages/privacy.md` in the same commit.
+The footer and the privacy page describe Cloudflare Web Analytics. If you change or remove that beacon, update `src/components/Footer.astro` and `content/pages/privacy.md` in the same commit.

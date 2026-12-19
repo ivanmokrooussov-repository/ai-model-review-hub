@@ -31,4 +31,4 @@ Some links may earn a commission later. The [Starter Pack](/pack/) is our own do
 
 - Invent benchmark scores.
 - Ask you to create an account.
-- Run tracking scripts. If that ever changes, the [privacy policy](/privacy/) will change first.
+- Run advertising or cross-site tracking scripts. This site uses Cloudflare Web Analytics, which sets no cookies and does not track you across sites. Details are in the [privacy policy](/privacy/).
