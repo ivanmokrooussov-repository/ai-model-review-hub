@@ -12,7 +12,14 @@ interface Props {
 
 const { title, description, path, ogType = 'website', noindex = false, published } = Astro.props;
 const canonical = new URL(path, Astro.site);
-const documentTitle = path === '/' ? `${siteName} — Practical AI comparisons` : `${title} · ${siteName}`;
+const domain = Astro.site?.host ?? 'ai-model-review-hub.pages.dev';
+const brandWithDomain = `${siteName} (${domain})`;
+const documentTitle =
+  path === '/'
+    ? `${brandWithDomain} — Practical AI comparisons`
+    : path === '/about/'
+      ? `About · ${brandWithDomain}`
+      : `${title} · ${siteName}`;
 const image = new URL('/og-hypergiant-v1.png', Astro.site);
 const imageAlt = 'AI Model & Tool Review Hub: practical AI comparisons and transparent API cost math';
 ---

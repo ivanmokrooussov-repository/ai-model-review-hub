@@ -16,6 +16,37 @@ export const siteDescription =
 /** Gumroad profile. Used wherever the site used to offer an email address. */
 export const gumroadProfileUrl = 'https://mokrooussov.gumroad.com';
 
+/** Front door for the family of sites. Helm Hub already lists this site. */
+export const helmHubUrl = 'https://helmhub.pages.dev/';
+
+/**
+ * Identity links for structured data.
+ * Gumroad is the publisher profile already used on this site.
+ * Helm Hub is the family site that already lists this project.
+ * Do not add social or directory URLs that are not already published for this site.
+ */
+export const sameAs = [helmHubUrl, gumroadProfileUrl] as const;
+
+/** Other family sites. Anchor text is the description used on each site's own homepage. */
+export const familySites = [
+  { href: helmHubUrl, label: 'Helm Hub, the front door for these free sites' },
+  { href: 'https://datahelm.pages.dev/', label: 'DataHelm, free browser data tools and scraping guides' },
+  {
+    href: 'https://utilityhelm.pages.dev/',
+    label: 'UtilityHelm, free browser tools for DNS, SEO, and everyday developer work',
+  },
+  { href: 'https://statushelm.pages.dev/', label: 'StatusHelm, free website checks and hosting guides' },
+  { href: 'https://recordhelm.pages.dev/', label: 'RecordHelm, an email and DNS tools directory' },
+  {
+    href: 'https://indexhelm.pages.dev/',
+    label: 'IndexHelm, an AI software directory checked against official pages',
+  },
+  {
+    href: 'https://privateasync.pages.dev/',
+    label: 'PrivateAsync, a directory of privacy-focused and async team tools',
+  },
+] as const;
+
 /** Starter Pack checkout on Gumroad. */
 export const gumroadUrl = 'https://mokrooussov.gumroad.com/l/onkodbc';
 

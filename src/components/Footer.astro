@@ -1,5 +1,5 @@
 ---
-import { footerExplore, footerTrust, gumroadUrl, packPrice, siteName, tagline } from '../config';
+import { familySites, footerExplore, footerTrust, gumroadUrl, packPrice, siteName, tagline } from '../config';
 
 const year = new Date().getFullYear();
 ---
@@ -35,6 +35,21 @@ const year = new Date().getFullYear();
           footerTrust.map((item) => (
             <li>
               <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div>
+      <h2>Family</h2>
+      <ul>
+        {
+          familySites.map((item) => (
+            <li>
+              <a href={item.href} rel="noopener noreferrer" target="_blank">
+                {item.label}
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
             </li>
           ))
         }

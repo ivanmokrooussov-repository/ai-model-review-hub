@@ -1,0 +1,30 @@
+---
+import { helmHubUrl, packPrice, siteName } from '../config';
+import { getGuides } from '../lib/guides';
+import { models, providers } from '../lib/pricing';
+
+const guides = await getGuides();
+const guideCount = guides.length;
+const modelCount = models.length;
+const providerCount = providers.length;
+
+const guideLabel = guideCount === 1 ? '1 comparison guide' : `${guideCount} comparison guides`;
+const modelLabel = modelCount === 1 ? '1 model' : `${modelCount} models`;
+const providerLabel = providerCount === 1 ? '1 provider' : `${providerCount} providers`;
+---
+
+<section class="brand-plain" aria-label="What this website is">
+  <p>
+    {siteName} is a free website that compares AI models, free-tier limits, and API costs for freelancers and small teams.
+  </p>
+  <p>
+    It offers {guideLabel} and an API cost table of {modelLabel} from {providerLabel}. Reading the site costs nothing. An
+    optional Starter Pack is {packPrice} on Gumroad.
+  </p>
+  <p>
+    Ivan publishes it. The site is part of the{' '}
+    <a href={helmHubUrl} rel="noopener noreferrer" target="_blank">
+      Helm Hub family of free websites<span class="sr-only"> (opens in a new tab)</span>
+    </a>.
+  </p>
+</section>
