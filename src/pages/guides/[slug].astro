@@ -3,8 +3,8 @@ import { render } from 'astro:content';
 import DisclosureBanner from '../../components/DisclosureBanner.astro';
 import GuideCard from '../../components/GuideCard.astro';
 import Base from '../../layouts/Base.astro';
-import { siteName } from '../../config';
 import { formatDate, toIsoDate } from '../../lib/format';
+import { organizationId } from '../../lib/identity';
 import { getGuides, guidePath, relatedGuides } from '../../lib/guides';
 
 export async function getStaticPaths() {
@@ -37,8 +37,8 @@ const structuredData = [
     dateModified: published,
     mainEntityOfPage: pageUrl,
     articleSection: guide.data.category,
-    author: { '@type': 'Organization', name: siteName },
-    publisher: { '@type': 'Organization', name: siteName },
+    author: { '@id': organizationId(Astro.site) },
+    publisher: { '@id': organizationId(Astro.site) },
   },
   {
     '@context': 'https://schema.org',

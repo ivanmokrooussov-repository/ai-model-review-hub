@@ -1,5 +1,6 @@
 ---
 import { packPrice, siteDescription, siteName, tagline } from '../config';
+import BrandSummary from '../components/BrandSummary.astro';
 import GuideCard from '../components/GuideCard.astro';
 import Base from '../layouts/Base.astro';
 import { formatDate } from '../lib/format';
@@ -8,20 +9,9 @@ import { pricingChecked } from '../lib/pricing';
 
 const guides = await getGuides();
 const checkedLabel = formatDate(new Date(`${pricingChecked}T00:00:00Z`));
-const canonical = new URL('/', Astro.site).href;
-
-const structuredData = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: siteName,
-    description: siteDescription,
-    url: canonical,
-  },
-];
 ---
 
-<Base title={siteName} description={siteDescription} path="/" structuredData={structuredData}>
+<Base title={siteName} description={siteDescription} path="/">
   <div class="wrap">
     <section class="hero">
       <div class="hero-layout">
@@ -33,6 +23,7 @@ const structuredData = [
             Clear notes on which assistant to open, what a free plan actually includes, and what an API workflow costs
             per month. No invented scores.
           </p>
+          <BrandSummary />
           <div class="hero-actions">
             <a class="button" href="/guides/">Browse guides</a>
             <a class="button secondary" href="/api-pricing/">Estimate API cost</a>

@@ -1,5 +1,6 @@
 ---
 import { getEntry, render, type CollectionEntry } from 'astro:content';
+import BrandSummary from '../components/BrandSummary.astro';
 import EmailCard from '../components/EmailCard.astro';
 import Base from '../layouts/Base.astro';
 
@@ -32,6 +33,7 @@ const path = `/${entry.id}/`;
     <header class="doc-header">
       <h1>{entry.data.title}</h1>
     </header>
+    {entry.id === 'about' && <BrandSummary />}
     {entry.id === 'contact' && <EmailCard />}
     <div class="prose">
       <Content />

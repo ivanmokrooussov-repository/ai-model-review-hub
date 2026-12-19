@@ -3,6 +3,9 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 export type Guide = CollectionEntry<'guides'>;
 
 const preferredOrder = [
+  'best-free-llm-apis-december-2026',
+  'claude-vs-chatgpt',
+  'alternatives-to-chatgpt',
   'best-ai-for-writing-emails-2026',
   'cheapest-llm-apis-compared-2026',
   'best-free-ai-chat-options-2026',

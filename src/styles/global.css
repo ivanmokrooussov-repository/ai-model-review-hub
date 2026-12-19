@@ -294,6 +294,26 @@ main {
   max-width: 38rem;
 }
 
+.brand-plain {
+  margin: 1rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+  max-width: 40rem;
+}
+
+.brand-plain p {
+  margin: 0 0 0.7rem;
+}
+
+.brand-plain p:last-child {
+  margin-bottom: 0;
+}
+
+.doc .brand-plain {
+  margin-top: 1.15rem;
+  max-width: var(--prose);
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -641,6 +661,14 @@ table {
   border-collapse: collapse;
 }
 
+caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  padding: 0.75rem 0.8rem 0.2rem;
+  color: var(--ink);
+}
+
 th,
 td {
   text-align: left;
@@ -925,6 +953,10 @@ details.formula summary {
 }
 
 @media (min-width: 900px) {
+  .footer-grid {
+    grid-template-columns: 1.2fr 0.8fr 0.8fr 1.15fr;
+  }
+
   .nav-toggle {
     display: none;
   }

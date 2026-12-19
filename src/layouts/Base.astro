@@ -4,6 +4,7 @@ import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Seo from '../components/Seo.astro';
 import { serializeJsonLd } from '../lib/format';
+import { organizationJsonLd, websiteJsonLd } from '../lib/identity';
 
 interface Props {
   title: string;
@@ -24,6 +25,8 @@ const {
   published,
   structuredData = [],
 } = Astro.props;
+
+const identityData = [organizationJsonLd(Astro.site), websiteJsonLd(Astro.site)];
 ---
 
 <!doctype html>
@@ -56,7 +59,7 @@ const {
       published={published}
     />
     {
-      structuredData.map((entry) => (
+      [...identityData, ...structuredData].map((entry) => (
         <script type="application/ld+json" set:html={serializeJsonLd(entry)} />
       ))
     }
