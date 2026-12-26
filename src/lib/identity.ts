@@ -9,7 +9,7 @@ export function websiteId(site: URL | undefined): string {
 }
 
 function alternateName(site: URL | undefined): string[] {
-  return [siteShortName, site?.host ?? 'ai-model-review-hub.pages.dev'];
+  return [siteShortName, site?.host ?? 'ai.helmhubtools.com'];
 }
 
 export function organizationJsonLd(site: URL | undefined) {

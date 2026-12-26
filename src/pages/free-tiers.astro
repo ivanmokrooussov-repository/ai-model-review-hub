@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import { formatDate } from '../lib/format';
+import freeTierData from '../data/free-tiers.json';
+
+const checkedLabel = formatDate(new Date(`${freeTierData.checked}T00:00:00Z`));
+const description =
+  'Which major LLM providers offer a real free API tier in late 2026, and what the practical limits look like.';
+---
+
+<Base title="Free API Tiers Compared" description={description} path="/free-tiers/">
+  <div class="wrap doc">
+    <header class="doc-header">
+      <p class="eyebrow">Checked {checkedLabel}</p>
+      <h1>Free API Tiers Compared</h1>
+      <p class="lede">
+        A practical look at which providers actually give you free (or near-free) API access and what the limits are.
+        Rate limits change; always confirm in the provider console for your own project.
+      </p>
+    </header>
+
+    <div class="table-wrap" tabindex="0">
+      <table class="price-table">
+        <caption class="sr-only">Free and entry-level API access by provider. Checked {checkedLabel}.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Provider</th>
+            <th scope="col">Free API?</th>
+            <th scope="col">Summary</th>
+            <th scope="col">Free models</th>
+            <th scope="col">Limits</th>
+            <th scope="col">Card required?</th>
+            <th scope="col">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            freeTierData.providers.map((p) => (
+              <tr>
+                <th scope="row">{p.name}</th>
+                <td>{p.hasFreeApi ? 'Yes' : 'No'}</td>
+                <td>{p.summary}</td>
+                <td>{p.freeModels.length ? p.freeModels.join(', ') : 'None'}</td>
+                <td>{p.limits}</td>
+                <td>{typeof p.cardRequired === 'boolean' ? (p.cardRequired ? 'Yes' : 'No') : p.cardRequired}</td>
+                <td>{p.notes}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <section class="doc-section">
+      <h2>Quick takeaways</h2>
+      <ul>
+        <li><strong>Google Gemini</strong> currently offers the most useful genuine free API tier among the major providers.</li>
+        <li><strong>OpenAI</strong> has a limited Free usage tier for eligible organizations in allowed geographies.</li>
+        <li><strong>Anthropic</strong>, <strong>DeepSeek</strong>, and <strong>xAI</strong> bill the developer API from prepaid credits; xAI's Tier 0 is a rate-limit tier, not free usage.</li>
+      </ul>
+      <p>
+        For the full paid pricing calculator see the <a href="/api-pricing/">API Cost Table</a>.
+        For model capabilities see the <a href="/capabilities/">Capabilities matrix</a>.
+      </p>
+    </section>
+  </div>
+</Base>

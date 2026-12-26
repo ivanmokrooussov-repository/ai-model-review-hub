@@ -17,7 +17,7 @@ export const siteDescription =
 export const gumroadProfileUrl = 'https://mokrooussov.gumroad.com';
 
 /** Front door for the family of sites. Helm Hub already lists this site. */
-export const helmHubUrl = 'https://helmhub.pages.dev/';
+export const helmHubUrl = 'https://helmhubtools.com/';
 
 /**
  * Identity links for structured data.
@@ -30,19 +30,19 @@ export const sameAs = [helmHubUrl, gumroadProfileUrl] as const;
 /** Other family sites. Anchor text is the description used on each site's own homepage. */
 export const familySites = [
   { href: helmHubUrl, label: 'Helm Hub, the front door for these free sites' },
-  { href: 'https://datahelm.pages.dev/', label: 'DataHelm, free browser data tools and scraping guides' },
+  { href: 'https://data.helmhubtools.com/', label: 'DataHelm, free browser data tools and scraping guides' },
   {
-    href: 'https://utilityhelm.pages.dev/',
+    href: 'https://utility.helmhubtools.com/',
     label: 'UtilityHelm, free browser tools for DNS, SEO, and everyday developer work',
   },
-  { href: 'https://statushelm.pages.dev/', label: 'StatusHelm, free website checks and hosting guides' },
-  { href: 'https://recordhelm.pages.dev/', label: 'RecordHelm, an email and DNS tools directory' },
+  { href: 'https://status.helmhubtools.com/', label: 'StatusHelm, free website checks and hosting guides' },
+  { href: 'https://record.helmhubtools.com/', label: 'RecordHelm, an email and DNS tools directory' },
   {
-    href: 'https://indexhelm.pages.dev/',
+    href: 'https://index.helmhubtools.com/',
     label: 'IndexHelm, an AI software directory checked against official pages',
   },
   {
-    href: 'https://privateasync.pages.dev/',
+    href: 'https://async.helmhubtools.com/',
     label: 'PrivateAsync, a directory of privacy-focused and async team tools',
   },
 ] as const;
@@ -74,6 +74,8 @@ export const nav = [
   { href: '/', label: 'Home' },
   { href: '/guides/', label: 'Guides' },
   { href: '/api-pricing/', label: 'API Costs' },
+  { href: '/free-tiers/', label: 'Free Tiers' },
+  { href: '/capabilities/', label: 'Capabilities' },
   { href: '/pack/', label: 'Starter Pack' },
   { href: '/about/', label: 'About' },
 ] as const;
@@ -81,6 +83,8 @@ export const nav = [
 export const footerExplore = [
   { href: '/guides/', label: 'Guides & Comparisons' },
   { href: '/api-pricing/', label: 'API Cost Table' },
+  { href: '/free-tiers/', label: 'Free Tiers' },
+  { href: '/capabilities/', label: 'Capabilities' },
   { href: '/pack/', label: 'Starter Pack' },
   { href: '/contact/', label: 'Contact' },
 ] as const;

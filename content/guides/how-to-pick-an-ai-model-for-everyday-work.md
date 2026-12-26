@@ -20,9 +20,9 @@ Here is a practical three-tier way to choose the right model for everyday solo o
 
 | Tier | Representative Options (Nov 2026) | Best Everyday Tasks | What to Avoid |
 | --- | --- | --- | --- |
-| **Tier 1: Fast & Ultra-Cheap** | ChatGPT Free, Gemini Free (Flash-Lite), `gpt-5-nano` ($0.05/$0.40), `Claude Haiku 5.5` ($0.10/$0.50), `gemini-3.5-flash-lite` ($0.30/$2.50) | Email drafts, formatting messy notes, extracting CSV columns, tagging tickets, summarizing short articles | Multi-step legal/financial analysis or deep codebase refactors without human checks |
-| **Tier 2: Everyday Workhorses** | Claude Free/Pro (Sonnet), `Claude Sonnet 5.5` ($2/$10), `grok-4.3` ($1.25/$2.50), `grok-4.7` ($2/$6), `gpt-5` ($1.25/$10), `gemini-4-hydrogen` ($1.50/$7.50) | Long-form client reports, nuanced tone rewrites, SOP creation, spreadsheet formulas, multi-file web building | Running 100K+ token prompts repeatedly without caching when only a 500-word extract is needed |
-| **Tier 3: Deep Research & Frontier Reasoning** | Perplexity (web citations), `Claude Opus 5.5` ($4/$20), `gemini-4-carbon` ($2/$10 -> $4/$20 Dec 1), ChatGPT Pro | Complex architecture plans, multi-document synthesis, hard debugging, high-stakes proofreading | Using frontier tiers for routine classification or short status emails |
+| **Tier 1: Fast & Ultra-Cheap** | ChatGPT Free, Gemini Free (Flash-Lite), `gpt-6-luna` ($0.10/$0.50), `Claude Haiku 5.5` ($0.10/$0.50), `gemini-3.5-flash-lite` ($0.30/$2.50) | Email drafts, formatting messy notes, extracting CSV columns, tagging tickets, summarizing short articles | Multi-step legal/financial analysis or deep codebase refactors without human checks |
+| **Tier 2: Everyday Workhorses** | Claude Free/Pro (Sonnet), `Claude Sonnet 5.5` ($2/$10), `grok-4.3` ($1.25/$2.50), `grok-4.7` ($2/$6), `gpt-5.1` ($1.25/$10, deprecated; shuts down Apr 1, 2027), `gemini-4-hydrogen` ($1.50/$7.50) | Long-form client reports, nuanced tone rewrites, SOP creation, spreadsheet formulas, multi-file web building | Running 100K+ token prompts repeatedly without caching when only a 500-word extract is needed |
+| **Tier 3: Deep Research & Frontier Reasoning** | Perplexity (web citations), `Claude Opus 5.5` ($4/$20), `gemini-4-carbon` ($4/$20), ChatGPT Pro | Complex architecture plans, multi-document synthesis, hard debugging, high-stakes proofreading | Using frontier tiers for routine classification or short status emails |
 
 ---
 
@@ -34,7 +34,7 @@ Here is a practical three-tier way to choose the right model for everyday solo o
 
 ### 2. Are You Working Interactively or Running Repeat Tasks?
 - **Interactive (1–15 prompts/day):** Consumer web apps (ChatGPT, Claude, Gemini, Grok) are simpler and include file uploads, canvas previews, and memory.
-- **Repeatable or bulk tasks:** Moving to an API + spreadsheet or small script can cut costs by 80%–95%. For example, processing 1,000 short summaries on `gpt-5-nano` or `Claude Haiku 5.5` costs well under **$1 USD**.
+- **Repeatable or bulk tasks:** Moving to an API + spreadsheet or small script can cut costs by 80%–95%. For example, processing 1,000 short summaries on `gpt-6-luna` or `Claude Haiku 5.5` costs well under **$1 USD**.
 
 ### 3. How Long Is Your Context?
 Watch pricing cliffs! In November 2026:
