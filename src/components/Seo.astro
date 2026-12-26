@@ -12,7 +12,7 @@ interface Props {
 
 const { title, description, path, ogType = 'website', noindex = false, published } = Astro.props;
 const canonical = new URL(path, Astro.site);
-const domain = Astro.site?.host ?? 'ai-model-review-hub.pages.dev';
+const domain = Astro.site?.host ?? 'ai.helmhubtools.com';
 const brandWithDomain = `${siteName} (${domain})`;
 const documentTitle =
   path === '/'

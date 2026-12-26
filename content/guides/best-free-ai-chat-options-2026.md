@@ -43,7 +43,7 @@ Do not subscribe to three $20/month plans at once. Stay on `$0` until you hit a 
 - If you hit **file/image/reasoning limits** every workday in ChatGPT -> test **Go ($8/mo)** or **Plus ($20/mo)**.
 - If you constantly hit **5-hour caps** in Claude -> **Pro ($17/mo annual or $20/mo monthly)** adds 5x+ usage plus Opus and scheduled tasks.
 - If you want **AI inside Gmail/Docs** -> **Google AI Plus ($4.99/mo)** is currently the lowest-priced entry point.
-- If you run **automated scripts or batch tasks** -> skip consumer subscriptions and use a pay-as-you-go API key (`gpt-5-nano`, `Claude Haiku 5.5`, or `gemini-3.5-flash-lite`), which often costs under $2/month for light solo volume.
+- If you run **automated scripts or batch tasks** -> skip consumer subscriptions and use a pay-as-you-go API key (`gpt-6-luna`, `Claude Haiku 5.5`, or `gemini-3.5-flash-lite`), which often costs under $2/month for light solo volume.
 
 ---
 

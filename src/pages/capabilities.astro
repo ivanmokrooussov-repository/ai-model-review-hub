@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import { formatDate } from '../lib/format';
+import capabilitiesData from '../data/capabilities.json';
+
+const checkedLabel = formatDate(new Date(`${capabilitiesData.checked}T00:00:00Z`));
+const description =
+  'High-level capability matrix for major LLM models: context window, vision, tools, reasoning strength, and notes.';
+---
+
+<Base title="Model Capabilities Matrix" description={description} path="/capabilities/">
+  <div class="wrap doc">
+    <header class="doc-header">
+      <p class="eyebrow">Checked {checkedLabel}</p>
+      <h1>Model Capabilities Matrix</h1>
+      <p class="lede">
+        A practical overview of what each model can do. Values are typical for the current generation and are meant for
+        quick comparison, not exhaustive specifications.
+      </p>
+    </header>
+
+    <p class="swipe-hint">Swipe sideways to see every column.</p>
+    <div class="table-wrap" tabindex="0">
+      <table class="price-table">
+        <caption class="sr-only">Model capabilities including context, vision, tools and reasoning. Checked {checkedLabel}.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Model</th>
+            <th scope="col">Provider</th>
+            <th scope="col">Context</th>
+            <th scope="col">Vision</th>
+            <th scope="col">Tools</th>
+            <th scope="col">Reasoning</th>
+            <th scope="col">Max output</th>
+            <th scope="col">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            capabilitiesData.models.map((m) => (
+              <tr>
+                <th class="mono" scope="row">{m.name}</th>
+                <td>{m.provider}</td>
+                <td>{m.context}</td>
+                <td>{m.vision ? 'Yes' : 'No'}</td>
+                <td>{m.tools ? 'Yes' : 'No'}</td>
+                <td>{m.reasoning}</td>
+                <td>{m.maxOutput}</td>
+                <td>{m.notes}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <section class="doc-section">
+      <h2>How to use this matrix</h2>
+      <ul>
+        <li>Most current frontier models support vision and tool/function calling.</li>
+        <li>The biggest practical differences are context size, long-prompt price cliffs, and reasoning strength.</li>
+        <li>Pair this view with the <a href="/api-pricing/">API Cost Table</a> and the <a href="/free-tiers/">Free tier comparison</a>.</li>
+      </ul>
+    </section>
+  </div>
+</Base>

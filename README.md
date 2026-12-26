@@ -23,7 +23,7 @@ You do not need a credit card for the free Pages plan. The site does not take pa
 
 ### Site address
 
-The public address is already set in `astro.config.ts` to `https://ai-model-review-hub.pages.dev`. The sitemap, canonical links, and link previews use that address.
+The public address is already set in `astro.config.ts` to `https://ai.helmhubtools.com`. The sitemap, canonical links, and link previews use that address.
 
 The sitemap is created for you at `/sitemap-index.xml`. Search engines are allowed to read the site via `/robots.txt`. This site uses Cloudflare Web Analytics, which sets no cookies and does not track you across sites.
 

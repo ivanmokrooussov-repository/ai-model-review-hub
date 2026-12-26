@@ -7,13 +7,14 @@ import {
   pricingChecked,
   providers,
   tierLabel,
+  workloadPresets,
 } from '../lib/pricing';
 
 const checkedLabel = formatDate(new Date(`${pricingChecked}T00:00:00Z`));
 const ranked = modelsByCost(exampleWorkload);
 const cheapest = ranked[0];
 const description =
-  'Estimate monthly LLM API cost from November 2026 list prices. Adjust requests and token counts in your browser. Nothing is uploaded.';
+  'Estimate monthly LLM API cost from December 2026 list prices. Adjust requests, tokens, and cache hit rate in your browser. Nothing is uploaded.';
 
 const workloadText = `${formatNumber(exampleWorkload.requests)} requests, ${formatNumber(exampleWorkload.inputTokens)} input tokens, and ${formatNumber(exampleWorkload.outputTokens)} output tokens each. Cached input is not included.`;
 ---
@@ -25,6 +26,7 @@ const workloadText = `${formatNumber(exampleWorkload.requests)} requests, ${form
     data-default-requests={exampleWorkload.requests}
     data-default-input={exampleWorkload.inputTokens}
     data-default-output={exampleWorkload.outputTokens}
+    data-default-cache="0"
   >
     <header class="doc-header">
       <p class="eyebrow">Checked {checkedLabel}</p>
@@ -34,6 +36,23 @@ const workloadText = `${formatNumber(exampleWorkload.requests)} requests, ${form
         nothing you type is uploaded.
       </p>
     </header>
+
+    <div class="presets" role="group" aria-label="Workload presets">
+      {
+        workloadPresets.map((preset) => (
+          <button
+            class="filter-btn"
+            type="button"
+            data-preset={preset.id}
+            data-requests={preset.requests}
+            data-input={preset.inputTokens}
+            data-output={preset.outputTokens}
+          >
+            {preset.label}
+          </button>
+        ))
+      }
+    </div>
 
     <div class="calc-grid">
       <label class="field">
@@ -76,10 +95,25 @@ const workloadText = `${formatNumber(exampleWorkload.requests)} requests, ${form
         />
         <input data-output-range type="range" min="0" max="8000" step="50" value={exampleWorkload.outputTokens} aria-label="Average output tokens slider" />
       </label>
+      <label class="field">
+        <span>Cached input %</span>
+        <input
+          data-cache-percent
+          type="number"
+          inputmode="numeric"
+          min="0"
+          max="100"
+          step="5"
+          value="0"
+        />
+        <input data-cache-range type="range" min="0" max="100" step="5" value="0" aria-label="Cached input percent slider" />
+      </label>
     </div>
     <div class="calc-actions">
       <button class="reset-btn" type="button" data-reset>Reset to the guide example</button>
       <a href="/guides/cheapest-llm-apis-compared-2026/">Read the full pricing guide</a>
+      <a href="/free-tiers/">Free tier comparison</a>
+      <a href="/capabilities/">Capabilities matrix</a>
     </div>
     <p data-workload-summary>{workloadText}</p>
     <p class="cheapest" data-cheapest>
@@ -129,6 +163,7 @@ const workloadText = `${formatNumber(exampleWorkload.requests)} requests, ${form
                 data-tier={model.tier}
                 data-name={model.name}
                 data-input={model.inputPerMillion}
+                data-cached={model.cachedInputPerMillion ?? model.inputPerMillion}
                 data-output={model.outputPerMillion}
                 data-total={model.total}
               >
@@ -153,12 +188,13 @@ const workloadText = `${formatNumber(exampleWorkload.requests)} requests, ${form
     <details class="formula">
       <summary>How the monthly estimate is calculated</summary>
       <p>
-        Monthly cost = (requests × average input tokens ÷ 1,000,000 × input price) + (requests × average output tokens
-        ÷ 1,000,000 × output price).
+        Monthly cost = (requests × uncached input tokens ÷ 1,000,000 × input price) +
+        (requests × cached input tokens ÷ 1,000,000 × cached input price) +
+        (requests × average output tokens ÷ 1,000,000 × output price).
       </p>
       <p>
         The starting numbers match the pricing guide: 1,000 requests, 1,500 input tokens, and 500 output tokens, with
-        no prompt caching. Reasoning models can bill hidden reasoning tokens as output. Long prompts can jump to a
+        no prompt caching. Use the “Cached input %” control to model realistic cache hit rates. Reasoning models can bill hidden reasoning tokens as output. Long prompts can jump to a
         higher rate, and those cliffs are in the notes column. How the prices were checked is on the
         <a href="/methodology/">methodology page</a>.
       </p>

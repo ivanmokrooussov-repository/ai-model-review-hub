@@ -1047,3 +1047,11 @@ details.formula summary {
     color: black;
   }
 }
+
+/* Workload preset buttons on the API cost table */
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+}

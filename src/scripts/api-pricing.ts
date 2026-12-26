@@ -20,6 +20,8 @@ export function initPricingCalculator(root: HTMLElement) {
   const inputRange = root.querySelector<HTMLInputElement>('[data-input-range]');
   const outputTokens = root.querySelector<HTMLInputElement>('[data-output-tokens]');
   const outputRange = root.querySelector<HTMLInputElement>('[data-output-range]');
+  const cachePercent = root.querySelector<HTMLInputElement>('[data-cache-percent]');
+  const cacheRange = root.querySelector<HTMLInputElement>('[data-cache-range]');
   const summary = root.querySelector<HTMLElement>('[data-workload-summary]');
   const cheapest = root.querySelector<HTMLElement>('[data-cheapest]');
   const empty = root.querySelector<HTMLElement>('[data-empty]');
@@ -32,6 +34,7 @@ export function initPricingCalculator(root: HTMLElement) {
     requests: root.dataset.defaultRequests ?? '1000',
     inputTokens: root.dataset.defaultInput ?? '1500',
     outputTokens: root.dataset.defaultOutput ?? '500',
+    cachePercent: root.dataset.defaultCache ?? '0',
   };
 
   function render() {
@@ -39,6 +42,7 @@ export function initPricingCalculator(root: HTMLElement) {
       requests: readNumber(requests),
       inputTokens: readNumber(inputTokens),
       outputTokens: readNumber(outputTokens),
+      cachePercent: cachePercent ? readNumber(cachePercent) : 0,
     };
     const provider =
       root.querySelector<HTMLButtonElement>('[data-filter="provider"][aria-pressed="true"]')?.dataset.value ?? 'all';
@@ -48,10 +52,18 @@ export function initPricingCalculator(root: HTMLElement) {
     const rows = [...body.querySelectorAll<HTMLTableRowElement>('[data-row]')];
     for (const row of rows) {
       const inputRate = Number(row.dataset.input);
+      const cachedRate = row.dataset.cached ? Number(row.dataset.cached) : inputRate;
       const outputRate = Number(row.dataset.output);
+
+      const cachePct = Math.min(100, Math.max(0, workload.cachePercent)) / 100;
+      const cachedTokens = workload.inputTokens * cachePct;
+      const uncachedTokens = workload.inputTokens * (1 - cachePct);
+
       const total =
-        ((workload.requests * workload.inputTokens) / 1_000_000) * inputRate +
+        ((workload.requests * uncachedTokens) / 1_000_000) * inputRate +
+        ((workload.requests * cachedTokens) / 1_000_000) * cachedRate +
         ((workload.requests * workload.outputTokens) / 1_000_000) * outputRate;
+
       row.dataset.total = String(total);
       const cell = row.querySelector<HTMLElement>('[data-monthly]');
       if (cell) cell.textContent = formatUsd(total);
@@ -72,7 +84,9 @@ export function initPricingCalculator(root: HTMLElement) {
     });
 
     if (summary) {
-      summary.textContent = `${formatNumber(workload.requests)} requests, ${formatNumber(workload.inputTokens)} input tokens, and ${formatNumber(workload.outputTokens)} output tokens each. Cached input is not included.`;
+      const cacheText =
+        workload.cachePercent > 0 ? ` Cached input assumed: ${formatNumber(workload.cachePercent)}%.` : ' Cached input is not included.';
+      summary.textContent = `${formatNumber(workload.requests)} requests, ${formatNumber(workload.inputTokens)} input tokens, and ${formatNumber(workload.outputTokens)} output tokens each.${cacheText}`;
     }
     if (cheapest) {
       const winner = visible[0];
@@ -98,6 +112,7 @@ export function initPricingCalculator(root: HTMLElement) {
   bindPair(requests, requestsRange);
   bindPair(inputTokens, inputRange);
   bindPair(outputTokens, outputRange);
+  if (cachePercent && cacheRange) bindPair(cachePercent, cacheRange);
 
   root.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((button) => {
     button.addEventListener('click', () => {
@@ -110,13 +125,33 @@ export function initPricingCalculator(root: HTMLElement) {
     });
   });
 
+  // Workload presets
+  root.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const r = button.dataset.requests;
+      const i = button.dataset.input;
+      const o = button.dataset.output;
+      if (r) requests.value = r;
+      if (i) inputTokens.value = i;
+      if (o) outputTokens.value = o;
+      if (cachePercent) cachePercent.value = '0';
+      syncRange(requests, requestsRange);
+      syncRange(inputTokens, inputRange);
+      syncRange(outputTokens, outputRange);
+      if (cachePercent && cacheRange) syncRange(cachePercent, cacheRange);
+      render();
+    });
+  });
+
   reset?.addEventListener('click', () => {
     requests.value = defaults.requests;
     inputTokens.value = defaults.inputTokens;
     outputTokens.value = defaults.outputTokens;
+    if (cachePercent) cachePercent.value = defaults.cachePercent;
     syncRange(requests, requestsRange);
     syncRange(inputTokens, inputRange);
     syncRange(outputTokens, outputRange);
+    if (cachePercent && cacheRange) syncRange(cachePercent, cacheRange);
     render();
   });
 
