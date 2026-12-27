@@ -1,11 +1,21 @@
 ---
+import CiteBox from '../components/CiteBox.astro';
+import FaqList from '../components/FaqList.astro';
+import ShareLink from '../components/ShareLink.astro';
 import Base from '../layouts/Base.astro';
+import { citeApiPricing } from '../lib/dataset';
 import { formatDate, formatNumber, formatRate, formatUsd } from '../lib/format';
+import { breadcrumbJsonLd, faqJsonLd, organizationId } from '../lib/identity';
 import {
+  currentBudgetModels,
+  estimate,
+  estimateBatch,
   exampleWorkload,
   modelsByCost,
   pricingChecked,
+  pricingSources,
   providers,
+  sourceById,
   tierLabel,
   workloadPresets,
 } from '../lib/pricing';
@@ -13,13 +23,79 @@ import {
 const checkedLabel = formatDate(new Date(`${pricingChecked}T00:00:00Z`));
 const ranked = modelsByCost(exampleWorkload);
 const cheapest = ranked[0];
+const budget = currentBudgetModels(exampleWorkload);
+const luna = ranked.find((model) => model.id === 'gpt-6-luna');
+const haiku = ranked.find((model) => model.id === 'claude-haiku-5-5');
+const flash = ranked.find((model) => model.id === 'deepseek-flash-offpeak');
+const lunaCache = luna ? estimate(luna, { ...exampleWorkload, cachePercent: 50 }) : null;
+const lunaBatch = luna ? estimateBatch(luna, exampleWorkload) : null;
+const haikuBatch = haiku ? estimateBatch(haiku, exampleWorkload) : null;
+
 const description =
-  'Estimate monthly LLM API cost from December 2026 list prices. Adjust requests, tokens, and cache hit rate in your browser. Nothing is uploaded.';
+  'December 27, 2026 LLM API list prices with source links, a browser calculator, downloadable CSV/JSON, and worked costs for 1,000 requests.';
+
+const faqs = [
+  {
+    question: 'Which LLM API is the cheapest per million tokens in this dataset?',
+    answer: `On the December 27, 2026 snapshot, gpt-6-luna and Claude Haiku 5.5 both list $0.10 input and $0.50 output per million tokens. deepseek-flash off-peak cache-miss is $0.15 / $0.60. Cheapest depends on the workload, cache hits, and whether peak hours apply.`,
+  },
+  {
+    question: 'How much does 1,000 API requests a month cost?',
+    answer: `Using 1,000 requests, 1,500 input tokens, and 500 output tokens, with no cache, gpt-6-luna and Claude Haiku 5.5 each come to $0.40. The formula is (requests × tokens ÷ 1,000,000) × the list price.`,
+  },
+  {
+    question: 'How much do cached input tokens and batch discounts save?',
+    answer: `On gpt-6-luna, cached input is $0.01 instead of $0.10. A 50% cache hit on the 1,000-request example drops the bill from $0.40 to about $0.33. Batch rates of $0.05 / $0.25 drop the same uncached job to $0.20.`,
+  },
+  {
+    question: 'Claude Haiku vs GPT nano vs DeepSeek Flash: which budget model is cheapest for bulk classification?',
+    answer: `gpt-5-nano shut down on December 11, 2026. The current OpenAI budget replacement is gpt-6-luna. For a short classification job, gpt-6-luna and Claude Haiku 5.5 share the same $0.10 / $0.50 list rate. deepseek-flash is $0.15 / $0.60 off-peak and doubles at peak hours. This is a price comparison, not a quality score.`,
+  },
+];
 
 const workloadText = `${formatNumber(exampleWorkload.requests)} requests, ${formatNumber(exampleWorkload.inputTokens)} input tokens, and ${formatNumber(exampleWorkload.outputTokens)} output tokens each. Cached input is not included.`;
+
+const structuredData = [
+  breadcrumbJsonLd(Astro.site, [
+    { name: 'Home', path: '/' },
+    { name: 'API Cost Table', path: '/api-pricing/' },
+  ]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: 'LLM API list prices',
+    description,
+    url: new URL('/api-pricing/', Astro.site).href,
+    dateModified: pricingChecked,
+    creator: { '@id': organizationId(Astro.site) },
+    license: 'https://ai.helmhubtools.com/methodology/',
+    distribution: [
+      {
+        '@type': 'DataDownload',
+        encodingFormat: 'application/json',
+        contentUrl: new URL('/data/api-pricing.json', Astro.site).href,
+      },
+      {
+        '@type': 'DataDownload',
+        encodingFormat: 'text/csv',
+        contentUrl: new URL('/data/api-pricing.csv', Astro.site).href,
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'API cost calculator',
+    url: new URL('/api-pricing/', Astro.site).href,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  faqJsonLd(faqs),
+];
 ---
 
-<Base title="API Cost Table" description={description} path="/api-pricing/">
+<Base title="API Cost Table" description={description} path="/api-pricing/" structuredData={structuredData}>
   <div
     class="wrap doc"
     data-pricing
@@ -32,10 +108,41 @@ const workloadText = `${formatNumber(exampleWorkload.requests)} requests, ${form
       <p class="eyebrow">Checked {checkedLabel}</p>
       <h1>API Cost Table</h1>
       <p class="lede">
-        A live estimator for 2026 LLM API list prices. Change the workload below. The math runs in your browser, and
-        nothing you type is uploaded.
+        Direct answer: for 1,000 requests of 1,500 input and 500 output tokens, gpt-6-luna and Claude Haiku 5.5 each cost
+        about $0.40 at the December 27, 2026 list rates. Change the workload below. The math runs in your browser.
       </p>
+      <ShareLink label="Copy link to this calculator view" />
     </header>
+
+    <section class="answer-box" aria-labelledby="answers-heading">
+      <h2 id="answers-heading">Worked answers</h2>
+      <ul>
+        <li>
+          <strong>1,000 typical tasks.</strong> {formatNumber(exampleWorkload.requests)} requests × 1,500 input tokens =
+          1.5 million input tokens. × 500 output tokens = 0.5 million output tokens. gpt-6-luna: (1.5 × $0.10) + (0.5 ×
+          $0.50) = <strong>$0.40</strong>.
+        </li>
+        <li>
+          <strong>50% cached input on gpt-6-luna.</strong> Half of the 1.5 million input tokens bill at $0.01. The
+          estimate falls to <strong>{lunaCache ? formatUsd(lunaCache.total) : '—'}</strong>.
+        </li>
+        <li>
+          <strong>Batch on the same job.</strong> gpt-6-luna batch is $0.05 / $0.25, so the uncached job is{' '}
+          <strong>{lunaBatch ? formatUsd(lunaBatch.total) : '—'}</strong>. Claude Haiku 5.5 batch is also{' '}
+          <strong>{haikuBatch ? formatUsd(haikuBatch.total) : '—'}</strong>.
+        </li>
+        <li>
+          <strong>Bulk classification.</strong> gpt-5-nano is shut down. Current budget list rates:
+          {luna && haiku && flash && (
+            <>
+              {' '}
+              {luna.name} {formatUsd(luna.total)}, {haiku.name} {formatUsd(haiku.total)}, {flash.name}{' '}
+              {formatUsd(flash.total)} on the default 1,000-request example.
+            </>
+          )}
+        </li>
+      </ul>
+    </section>
 
     <div class="presets" role="group" aria-label="Workload presets">
       {
@@ -111,9 +218,10 @@ const workloadText = `${formatNumber(exampleWorkload.requests)} requests, ${form
     </div>
     <div class="calc-actions">
       <button class="reset-btn" type="button" data-reset>Reset to the guide example</button>
+      <a href="/guides/how-to-calculate-llm-api-cost/">How to calculate an API bill</a>
       <a href="/guides/cheapest-llm-apis-compared-2026/">Read the full pricing guide</a>
       <a href="/free-tiers/">Free tier comparison</a>
-      <a href="/capabilities/">Capabilities matrix</a>
+      <a href="/data/">Download the dataset</a>
     </div>
     <p data-workload-summary>{workloadText}</p>
     <p class="cheapest" data-cheapest>
@@ -135,6 +243,11 @@ const workloadText = `${formatNumber(exampleWorkload.requests)} requests, ${form
       <button class="filter-btn" type="button" data-filter="tier" data-value="budget" aria-pressed="false">Budget & mid-tier</button>
       <button class="filter-btn" type="button" data-filter="tier" data-value="flagship" aria-pressed="false">Flagship</button>
     </div>
+    <div class="filters" role="group" aria-label="Filter by status">
+      <button class="filter-btn" type="button" data-filter="status" data-value="all" aria-pressed="true">All statuses</button>
+      <button class="filter-btn" type="button" data-filter="status" data-value="current" aria-pressed="false">Current models</button>
+      <button class="filter-btn" type="button" data-filter="status" data-value="deprecated" aria-pressed="false">Deprecated</button>
+    </div>
 
     <p class="swipe-hint">Swipe sideways to see every column.</p>
     <div class="table-wrap" tabindex="0">
@@ -151,34 +264,49 @@ const workloadText = `${formatNumber(exampleWorkload.requests)} requests, ${form
             <th scope="col">Cached input / 1M</th>
             <th scope="col">Output / 1M</th>
             <th scope="col">Est. monthly</th>
+            <th scope="col">Source</th>
             <th scope="col">Notes</th>
           </tr>
         </thead>
         <tbody data-price-body>
           {
-            ranked.map((model) => (
-              <tr
-                data-row
-                data-provider={model.provider}
-                data-tier={model.tier}
-                data-name={model.name}
-                data-input={model.inputPerMillion}
-                data-cached={model.cachedInputPerMillion ?? model.inputPerMillion}
-                data-output={model.outputPerMillion}
-                data-total={model.total}
-              >
-                <th class="mono" scope="row">{model.name}</th>
-                <td>{model.provider}</td>
-                <td>{tierLabel[model.tier]}</td>
-                <td class="num">{formatRate(model.inputPerMillion)}</td>
-                <td class="num">{formatRate(model.cachedInputPerMillion)}</td>
-                <td class="num">{formatRate(model.outputPerMillion)}</td>
-                <td class="num monthly" data-monthly>
-                  {formatUsd(model.total)}
-                </td>
-                <td>{model.notes}</td>
-              </tr>
-            ))
+            ranked.map((model) => {
+              const source = sourceById(model.sourceIds[0]);
+              return (
+                <tr
+                  data-row
+                  data-provider={model.provider}
+                  data-tier={model.tier}
+                  data-status={model.status}
+                  data-name={model.name}
+                  data-input={model.inputPerMillion}
+                  data-cached={model.cachedInputPerMillion ?? model.inputPerMillion}
+                  data-output={model.outputPerMillion}
+                  data-total={model.total}
+                >
+                  <th class="mono" scope="row">{model.name}</th>
+                  <td>{model.provider}</td>
+                  <td>{tierLabel[model.tier]}</td>
+                  <td class="num">{formatRate(model.inputPerMillion)}</td>
+                  <td class="num">{formatRate(model.cachedInputPerMillion)}</td>
+                  <td class="num">{formatRate(model.outputPerMillion)}</td>
+                  <td class="num monthly" data-monthly>
+                    {formatUsd(model.total)}
+                  </td>
+                  <td>
+                    {source ? (
+                      <a href={source.url} rel="noopener noreferrer" target="_blank">
+                        {source.title}
+                        <span class="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    ) : (
+                      '—'
+                    )}
+                  </td>
+                  <td>{model.notes}</td>
+                </tr>
+              );
+            })
           }
         </tbody>
       </table>
@@ -193,12 +321,36 @@ const workloadText = `${formatNumber(exampleWorkload.requests)} requests, ${form
         (requests × average output tokens ÷ 1,000,000 × output price).
       </p>
       <p>
-        The starting numbers match the pricing guide: 1,000 requests, 1,500 input tokens, and 500 output tokens, with
-        no prompt caching. Use the “Cached input %” control to model realistic cache hit rates. Reasoning models can bill hidden reasoning tokens as output. Long prompts can jump to a
-        higher rate, and those cliffs are in the notes column. How the prices were checked is on the
+        The starting numbers are 1,000 requests, 1,500 input tokens, and 500 output tokens, with no prompt caching.
+        Batch discounts are listed in the downloadable dataset and in the worked answers above. They are not applied
+        unless you recompute with the batch rates. Reasoning models can bill hidden reasoning tokens as output. Long
+        prompts can jump to a higher rate. How the prices were checked is on the
+        {' '}
         <a href="/methodology/">methodology page</a>.
       </p>
     </details>
+
+    <CiteBox
+      snippet={citeApiPricing}
+      jsonHref="/data/api-pricing.json"
+      csvHref="/data/api-pricing.csv"
+      checkedLabel={checkedLabel}
+    />
+
+    <section class="doc-section">
+      <h2>Official sources checked {checkedLabel}</h2>
+      <ul>
+        {
+          pricingSources.map((source) => (
+            <li>
+              <a href={source.url}>{source.title}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <FaqList items={faqs} />
   </div>
 </Base>
 

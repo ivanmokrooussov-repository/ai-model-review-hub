@@ -1,16 +1,16 @@
 ---
 title: "Alternatives to ChatGPT"
 slug: "alternatives-to-chatgpt"
-date: "2026-12-19"
+date: "2026-12-27"
 category: "Workflows"
-summary: "A December 19, 2026 reading of official pages for Claude, the Gemini API free tier, and pay-per-token APIs when ChatGPT is not the right fit."
+summary: "A December 27, 2026 reading of official pages for Claude, the Gemini API free tier, and pay-per-token APIs when ChatGPT is not the right fit."
 ---
 
 **Verdict.** ChatGPT Free is $0 per month, and its pricing page says everyday text chats are unlimited, subject to abuse guardrails. When that plan's limits are the problem, Claude Free is a $0 chat alternative with Sonnet and Haiku and a usage limit every 5 hours and every week. When the job is an API rather than a chat subscription, the Gemini API pricing page lists input and output as free of charge on its free tier, and the lowest matching standard list rates on the OpenAI and Anthropic API pages are both $0.10 input and $0.50 output per million tokens. This is not a quality ranking.
 
-**Disclosure.** Links to OpenAI, Anthropic, Google, DeepSeek, and xAI on this page are citations. They are not affiliate links. The optional [Starter Pack](/pack/) is our own download, not a third-party offer. Read the [affiliate disclosure](/affiliate-disclosure/). This page was drafted with AI assistance. Plan facts and prices were read on December 19, 2026 from the pages linked below.
+**Disclosure.** Some links may earn us a commission, at no extra cost to you. Guides are prepared with AI-assisted editorial testing and checked against official sources. We do not publish fabricated benchmark scores. See the [affiliate disclosure](/affiliate-disclosure/) and [methodology](/methodology/). Links to OpenAI, Anthropic, Google, DeepSeek, and xAI on this page are citations. They are not affiliate links. The optional [Starter Pack](/pack/) is this site's own download, not a third-party offer. Plan facts and prices were read on December 27, 2026 from the pages linked below.
 
-The [email writing guide](/guides/best-ai-for-writing-emails-2026/) and the [free chat guide](/guides/best-free-ai-chat-options-2026/) are November 25, 2026 snapshots. They are not repeated here.
+The [email writing guide](/guides/best-ai-for-writing-emails-2026/) and the [free chat guide](/guides/best-free-ai-chat-options-2026/) cover consumer plans in more detail. They are not repeated here.
 
 <table>
   <caption>Checked December 2026</caption>
@@ -64,9 +64,9 @@ The [email writing guide](/guides/best-ai-for-writing-emails-2026/) and the [fre
 
 ChatGPT Go at $8 per month and Claude Pro at $20 per month ($17 per month on the annual bill) are the first paid steps those two pricing pages list. Neither page was read as a statement about writing quality.
 
-The [API cost table](/api-pricing/) on this site is a separate calculator. Its stored rates are the November 25, 2026 snapshot, not this December 19 reading.
+The [API cost table](/api-pricing/) on this site is a separate calculator. Its stored rates were rechecked on December 27, 2026.
 
-## Pages read on December 19, 2026
+## Pages read on December 27, 2026
 
 - [ChatGPT pricing](https://chatgpt.com/pricing/)
 - [Claude pricing](https://claude.com/pricing)

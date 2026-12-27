@@ -1,0 +1,66 @@
+---
+import ShareLink from '../components/ShareLink.astro';
+import Base from '../layouts/Base.astro';
+import { citeApiPricing, citeFreeTiers } from '../lib/dataset';
+import { formatDate } from '../lib/format';
+import { breadcrumbJsonLd } from '../lib/identity';
+import { pricingChecked } from '../lib/pricing';
+import freeTierData from '../data/free-tiers.json';
+
+const checkedLabel = formatDate(new Date(`${pricingChecked}T00:00:00Z`));
+const freeCheckedLabel = formatDate(new Date(`${freeTierData.checked}T00:00:00Z`));
+const description =
+  'Download the AI Model & Tool Review Hub API price and free-tier datasets as CSV or JSON, with citation snippets.';
+---
+
+<Base
+  title="Downloadable data"
+  description={description}
+  path="/data/"
+  structuredData={[
+    breadcrumbJsonLd(Astro.site, [
+      { name: 'Home', path: '/' },
+      { name: 'Downloadable data', path: '/data/' },
+    ]),
+  ]}
+>
+  <div class="wrap doc">
+    <header class="doc-header">
+      <p class="eyebrow">Checked {checkedLabel}</p>
+      <h1>Downloadable data</h1>
+      <p class="lede">
+        The API price table and free-tier table are published as CSV and JSON so a citation can point at a stable file,
+        not only at a screenshot of a web page.
+      </p>
+      <ShareLink />
+    </header>
+
+    <section class="doc-section">
+      <h2>API list prices</h2>
+      <p>
+        USD per 1 million tokens, with source IDs, batch rates where published, and the December 27, 2026 check date.
+        Human-readable table: <a href="/api-pricing/">API Cost Table</a>.
+      </p>
+      <p>
+        <a href="/data/api-pricing.json">api-pricing.json</a>
+        ·
+        <a href="/data/api-pricing.csv">api-pricing.csv</a>
+      </p>
+      <p class="cite-snippet"><code>{citeApiPricing}</code></p>
+    </section>
+
+    <section class="doc-section">
+      <h2>Free API tiers</h2>
+      <p>
+        Whether each listed provider publishes a free developer API, checked {freeCheckedLabel}. Human-readable table:
+        <a href="/free-tiers/">Free API Tiers</a>.
+      </p>
+      <p>
+        <a href="/data/free-tiers.json">free-tiers.json</a>
+        ·
+        <a href="/data/free-tiers.csv">free-tiers.csv</a>
+      </p>
+      <p class="cite-snippet"><code>{citeFreeTiers}</code></p>
+    </section>
+  </div>
+</Base>

@@ -640,6 +640,7 @@ main {
 }
 
 .table-wrap {
+  position: relative;
   overflow-x: auto;
   margin: 1.2rem 0 1.5rem;
   border: 1px solid var(--line);
@@ -834,17 +835,6 @@ details.formula summary {
   max-width: 36rem;
 }
 
-.placeholder-note {
-  margin: 0.8rem 0 0;
-  background: var(--sand);
-  color: var(--ink);
-  border-radius: 10px;
-  padding: 0.7rem 0.85rem;
-  max-width: 40rem;
-  font-size: 0.95rem;
-}
-
-.placeholder-note code,
 .email-card code {
   font-family: var(--mono);
   font-size: 0.88em;
@@ -1054,4 +1044,52 @@ details.formula summary {
   flex-wrap: wrap;
   gap: 0.5rem;
   margin: 0 0 1rem;
+}
+
+.answer-box,
+.cite-box,
+.faq {
+  margin: 1.2rem 0 1.6rem;
+  padding: 1rem 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg-elev);
+}
+
+.answer-box h2,
+.cite-box h2,
+.faq h2 {
+  margin: 0 0 0.7rem;
+  font-size: 1.2rem;
+}
+
+.cite-snippet {
+  overflow-wrap: anywhere;
+}
+
+.cite-snippet code {
+  font-family: var(--mono);
+  font-size: 0.92rem;
+}
+
+.cite-actions,
+.share-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  align-items: center;
+}
+
+.faq details {
+  border-top: 1px solid var(--line);
+  padding: 0.7rem 0;
+}
+
+.faq summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.price-table {
+  min-width: 1080px;
 }

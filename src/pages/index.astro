@@ -27,6 +27,7 @@ const checkedLabel = formatDate(new Date(`${pricingChecked}T00:00:00Z`));
           <div class="hero-actions">
             <a class="button" href="/guides/">Browse guides</a>
             <a class="button secondary" href="/api-pricing/">Estimate API cost</a>
+            <a class="button secondary" href="/data/">Download price data</a>
           </div>
         </div>
         <aside class="hero-panel" aria-label="Site snapshot">
@@ -57,7 +58,7 @@ const checkedLabel = formatDate(new Date(`${pricingChecked}T00:00:00Z`));
         <a class="value-card" href="/guides/best-free-ai-chat-options-2026/">
           <span class="pill">Free tiers</span>
           <h3>What $0 actually includes</h3>
-          <p>Chat limits, missing features, and the cheapest paid step up, checked November 2026.</p>
+          <p>Chat limits, missing features, and the cheapest paid step up, checked December 2026.</p>
         </a>
         <a class="value-card" href="/guides/">
           <span class="pill">Email & work</span>
@@ -74,7 +75,7 @@ const checkedLabel = formatDate(new Date(`${pricingChecked}T00:00:00Z`));
       </div>
       {
         guides.length === 0 ? (
-          <p class="empty">No guides yet. Add a Markdown file in the content/guides folder.</p>
+          <p class="empty">No guides are published yet.</p>
         ) : (
           <div class="card-grid cols-2">
             {guides.map((guide) => (
@@ -92,7 +93,7 @@ const checkedLabel = formatDate(new Date(`${pricingChecked}T00:00:00Z`));
     </section>
 
     <section class="cta" aria-labelledby="pack-heading">
-      <img class="cta-cover" src="/images/pack-cover.jpg" width="800" height="1000" alt="" />
+      <img class="cta-cover" src="/images/pack-cover.jpg" width="800" height="1000" alt="Cover of the Starter Pack: prompt workflows and a cost calculator." />
       <div>
         <p class="eyebrow">Starter Pack · {packPrice}</p>
         <h2 id="pack-heading">Workflows and a cost calculator, in one download.</h2>

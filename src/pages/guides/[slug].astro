@@ -2,9 +2,10 @@
 import { render } from 'astro:content';
 import DisclosureBanner from '../../components/DisclosureBanner.astro';
 import GuideCard from '../../components/GuideCard.astro';
+import ShareLink from '../../components/ShareLink.astro';
 import Base from '../../layouts/Base.astro';
 import { formatDate, toIsoDate } from '../../lib/format';
-import { organizationId } from '../../lib/identity';
+import { breadcrumbJsonLd, organizationId, personId } from '../../lib/identity';
 import { getGuides, guidePath, relatedGuides } from '../../lib/guides';
 
 export async function getStaticPaths() {
@@ -37,18 +38,14 @@ const structuredData = [
     dateModified: published,
     mainEntityOfPage: pageUrl,
     articleSection: guide.data.category,
-    author: { '@id': organizationId(Astro.site) },
+    author: { '@id': personId(Astro.site) },
     publisher: { '@id': organizationId(Astro.site) },
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
-      { '@type': 'ListItem', position: 2, name: 'Guides', item: new URL('/guides/', Astro.site).href },
-      { '@type': 'ListItem', position: 3, name: guide.data.title, item: pageUrl },
-    ],
-  },
+  breadcrumbJsonLd(Astro.site, [
+    { name: 'Home', path: '/' },
+    { name: 'Guides', path: '/guides/' },
+    { name: guide.data.title, path },
+  ]),
 ];
 ---
 
@@ -72,6 +69,7 @@ const structuredData = [
       <p class="byline">
         Checked <time datetime={published}>{formatDate(guide.data.date)}</time>
       </p>
+      <ShareLink />
     </header>
     <div class="prose">
       <Content />

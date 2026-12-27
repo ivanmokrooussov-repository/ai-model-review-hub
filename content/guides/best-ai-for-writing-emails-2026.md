@@ -1,14 +1,14 @@
 ---
 title: "Best AI for Writing Emails in 2026: ChatGPT, Claude, Gemini, and Grok Compared"
 slug: "best-ai-for-writing-emails-2026"
-date: "2026-11-25"
+date: "2026-12-27"
 category: "Email & Writing"
-summary: "A practical comparison of free and paid AI assistants for drafting, editing, and replying to everyday business emails, with verified November 2026 plan pricing."
+summary: "ChatGPT, Claude, Gemini, and Grok compared for everyday business email, with plan prices checked December 27, 2026."
 ---
 
-> **Affiliate Disclosure (Placeholder):** *[AFFILIATE_DISCLOSURE: Insert final wording here once partner links are added — e.g., "Some links on this page may earn us a commission at no extra cost to you. See our Affiliate Disclosure page for details."]*
->
-> **AI Content & Testing Disclosure:** This guide was prepared through our site's AI-assisted editorial testing and verified against official vendor pricing and help pages on November 25, 2026. Qualitative observations below reflect structured email-drafting tests (cold outreach, client updates, and delicate follow-ups) rather than synthetic lab benchmarks.
+**Direct answer.** For $0 everyday email drafting, ChatGPT Free is the plan whose pricing page still describes unlimited everyday text chats. Claude Free is the better fit when you want Projects and a quieter default tone, within 5-hour and weekly limits. Gemini inside Gmail starts on Google AI Plus at $4.99/month. This is a plan and workflow comparison, not a quality score.
+
+**Disclosure.** Some links may earn us a commission, at no extra cost to you. Guides are prepared with AI-assisted editorial testing and checked against official sources. We do not publish fabricated benchmark scores. See the [affiliate disclosure](/affiliate-disclosure/) and [methodology](/methodology/). Vendor links on this page are citations, not affiliate links. The optional [Starter Pack](/pack/) is this site's own download. Plan prices were read on December 27, 2026. The tone notes below come from earlier structured email try-outs, not from a laboratory benchmark.
 
 Writing email is one of the highest-return everyday uses for an AI assistant—not because you want robotic templates, but because turning three messy bullet points into a clear, polite message takes 20 seconds instead of 10 minutes.
 
@@ -16,7 +16,7 @@ The catch in late 2026 is that the major assistants differ sharply on **free lim
 
 ---
 
-## Side-by-Side Comparison (Checked November 25, 2026)
+## Side-by-side comparison (plan prices checked December 27, 2026)
 
 | Assistant | Free Tier (`$0/mo`) | Entry Paid Tier (USD) | Native Inbox Integration | Best Email Strength |
 | --- | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ The catch in late 2026 is that the major assistants differ sharply on **free lim
 | **Gemini (Google)** | Flash-Lite model with 5-hour + weekly refresh limits; Canvas & Gems | **Google AI Plus:** $4.99/mo · **AI Pro:** $19.99/mo | **Paid only:** Gemini inside Gmail & Docs starts on Google AI Plus ($4.99/mo) | Best value if you live inside Gmail and want inline drafting |
 | **Grok (xAI)** | Limited weekly usage | **Plus:** $8/mo · **Premium:** $30/mo | Copy-paste in web/app (or automated workflows via API/bot setups) | Direct, punchy tone and quick real-time web context for outreach |
 
-*Sources: Official pricing and help pages checked Nov 2026 (links at bottom).*
+*Sources: official pricing pages checked December 27, 2026 (links at bottom).*
 
 ---
 
@@ -60,9 +60,8 @@ Never send an AI email draft unread. Always check three things before hitting Se
 
 ---
 
-## Official Sources Checked (November 25, 2026)
-- OpenAI Help Center — ChatGPT Free Tier FAQ: https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq
-- OpenAI Help Center — What is ChatGPT Plus?: https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus
-- ChatGPT Plans & Pricing: https://chatgpt.com/pricing/
-- Anthropic — Claude Plans & Pricing: https://claude.com/pricing
-- Google Gemini / ChatGPT / Grok Official Plan Comparison (Nov 2026): https://www.indiehackers.com/post/which-ai-subscription-is-worth-it-chatgpt-vs-claude-vs-gemini-vs-grok-checked-on-the-official-pricing-pages-92K1yJkyJsT4WnLMcCQ3
+## Official sources checked December 27, 2026
+- [ChatGPT pricing](https://chatgpt.com/pricing/)
+- [Claude pricing](https://claude.com/pricing)
+- [Gemini subscriptions](https://gemini.google/subscriptions/)
+- [Grok pricing](https://grok.com/pricing)

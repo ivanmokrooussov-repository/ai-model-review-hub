@@ -13,6 +13,13 @@ function syncRange(numberInput: HTMLInputElement, rangeInput: HTMLInputElement) 
   rangeInput.value = String(Math.min(value, Number.isFinite(max) ? max : value));
 }
 
+function paramNumber(params: URLSearchParams, key: string, fallback: string): string {
+  const value = params.get(key);
+  if (!value) return fallback;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) && parsed >= 0 ? String(parsed) : fallback;
+}
+
 export function initPricingCalculator(root: HTMLElement) {
   const requests = root.querySelector<HTMLInputElement>('[data-requests]');
   const requestsRange = root.querySelector<HTMLInputElement>('[data-requests-range]');
@@ -37,6 +44,25 @@ export function initPricingCalculator(root: HTMLElement) {
     cachePercent: root.dataset.defaultCache ?? '0',
   };
 
+  const params = new URLSearchParams(window.location.search);
+  requests.value = paramNumber(params, 'requests', defaults.requests);
+  inputTokens.value = paramNumber(params, 'input', defaults.inputTokens);
+  outputTokens.value = paramNumber(params, 'output', defaults.outputTokens);
+  if (cachePercent) cachePercent.value = paramNumber(params, 'cache', defaults.cachePercent);
+  syncRange(requests, requestsRange);
+  syncRange(inputTokens, inputRange);
+  syncRange(outputTokens, outputRange);
+  if (cachePercent && cacheRange) syncRange(cachePercent, cacheRange);
+
+  function writeUrl() {
+    const url = new URL(window.location.href);
+    url.searchParams.set('requests', requests.value);
+    url.searchParams.set('input', inputTokens.value);
+    url.searchParams.set('output', outputTokens.value);
+    url.searchParams.set('cache', cachePercent?.value ?? '0');
+    window.history.replaceState(null, '', url);
+  }
+
   function render() {
     const workload = {
       requests: readNumber(requests),
@@ -48,6 +74,8 @@ export function initPricingCalculator(root: HTMLElement) {
       root.querySelector<HTMLButtonElement>('[data-filter="provider"][aria-pressed="true"]')?.dataset.value ?? 'all';
     const tier =
       root.querySelector<HTMLButtonElement>('[data-filter="tier"][aria-pressed="true"]')?.dataset.value ?? 'all';
+    const status =
+      root.querySelector<HTMLButtonElement>('[data-filter="status"][aria-pressed="true"]')?.dataset.value ?? 'all';
 
     const rows = [...body.querySelectorAll<HTMLTableRowElement>('[data-row]')];
     for (const row of rows) {
@@ -78,7 +106,9 @@ export function initPricingCalculator(root: HTMLElement) {
 
     const visible = rows.filter((row) => {
       const show =
-        (provider === 'all' || row.dataset.provider === provider) && (tier === 'all' || row.dataset.tier === tier);
+        (provider === 'all' || row.dataset.provider === provider) &&
+        (tier === 'all' || row.dataset.tier === tier) &&
+        (status === 'all' || row.dataset.status === status);
       row.hidden = !show;
       return show;
     });
@@ -95,6 +125,7 @@ export function initPricingCalculator(root: HTMLElement) {
         : 'No models match these filters.';
     }
     if (empty) empty.hidden = visible.length > 0;
+    writeUrl();
   }
 
   function bindPair(numberInput: HTMLInputElement, rangeInput: HTMLInputElement) {
@@ -125,7 +156,6 @@ export function initPricingCalculator(root: HTMLElement) {
     });
   });
 
-  // Workload presets
   root.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((button) => {
     button.addEventListener('click', () => {
       const r = button.dataset.requests;
