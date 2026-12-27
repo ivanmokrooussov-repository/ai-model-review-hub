@@ -3,7 +3,7 @@ import { unified } from '@astrojs/markdown-remark';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 import { affiliateHosts } from './src/config';
-import { rehypeExternalLinks, rehypeWrapTables } from './src/lib/rehype';
+import { rehypeExternalLinks, rehypeResponsiveImages, rehypeWrapTables } from './src/lib/rehype';
 
 // Canonical public address. Sitemap, canonical links, and Open Graph tags use this.
 const site = 'https://ai.helmhubtools.com';
@@ -26,6 +26,8 @@ const lastmodByPath: Record<string, string> = {
   '/guides/claude-vs-chatgpt/': '2026-12-27',
   '/guides/how-to-calculate-llm-api-cost/': '2026-12-27',
   '/guides/how-to-pick-an-ai-model-for-everyday-work/': '2026-12-27',
+  '/guides/gemini-price-change-january-2027/': '2026-12-27',
+  '/research/ai-answer-sources-december-2026/': '2026-12-27',
   '/methodology/': '2026-12-27',
   '/pack/': '2026-12-19',
   '/privacy/': '2026-12-27',
@@ -60,7 +62,7 @@ export default defineConfig({
     processor: unified({
       gfm: true,
       smartypants: false,
-      rehypePlugins: [rehypeWrapTables, [rehypeExternalLinks, affiliateHosts]],
+      rehypePlugins: [rehypeWrapTables, rehypeResponsiveImages, [rehypeExternalLinks, affiliateHosts]],
     }),
   },
 });

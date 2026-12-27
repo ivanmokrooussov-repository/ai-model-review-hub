@@ -5,6 +5,7 @@ export type Guide = CollectionEntry<'guides'>;
 const preferredOrder = [
   'how-to-calculate-llm-api-cost',
   'cheapest-llm-apis-compared-2026',
+  'gemini-price-change-january-2027',
   'best-free-ai-chat-options-2026',
   'best-free-llm-apis-december-2026',
   'claude-vs-chatgpt',

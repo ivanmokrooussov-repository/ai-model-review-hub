@@ -12,6 +12,7 @@ const guides = defineCollection({
     date: z.coerce.date(),
     category: z.string().min(1),
     summary: z.string().min(1),
+    image: z.string().min(1).optional(),
     draft: z.boolean().optional(),
   }),
 });
@@ -24,4 +25,17 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { guides, pages };
+const research = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './content/research' }),
+  schema: z.object({
+    title: z.string().min(1),
+    slug: z
+      .string()
+      .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Use a lowercase slug made of words and hyphens.'),
+    date: z.coerce.date(),
+    summary: z.string().min(1),
+    draft: z.boolean().optional(),
+  }),
+});
+
+export const collections = { guides, pages, research };

@@ -1,0 +1,73 @@
+---
+import { render } from 'astro:content';
+import ShareLink from '../../components/ShareLink.astro';
+import Base from '../../layouts/Base.astro';
+import { formatDate, toIsoDate } from '../../lib/format';
+import { breadcrumbJsonLd, organizationId, personId } from '../../lib/identity';
+import { getResearch, researchPath } from '../../lib/research';
+
+export async function getStaticPaths() {
+  const articles = await getResearch();
+  return articles.map((article) => {
+    if (article.id !== article.data.slug) {
+      throw new Error(
+        `The file content/research/${article.id}.md uses slug "${article.data.slug}". Use the same words for the file name and the slug.`,
+      );
+    }
+    return { params: { slug: article.data.slug }, props: { article } };
+  });
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+const path = researchPath(article.data.slug);
+const published = toIsoDate(article.data.date);
+const pageUrl = new URL(path, Astro.site).href;
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: article.data.title,
+    description: article.data.summary,
+    datePublished: published,
+    dateModified: published,
+    mainEntityOfPage: pageUrl,
+    articleSection: 'Research',
+    image: new URL('/images/geo-study-top-sources.png', Astro.site).href,
+    author: { '@id': personId(Astro.site) },
+    publisher: { '@id': organizationId(Astro.site) },
+  },
+  breadcrumbJsonLd(Astro.site, [
+    { name: 'Home', path: '/' },
+    { name: article.data.title, path },
+  ]),
+];
+---
+
+<Base
+  title={article.data.title}
+  description={article.data.summary}
+  path={path}
+  ogType="article"
+  published={published}
+  structuredData={structuredData}
+>
+  <article class="wrap doc">
+    <header class="doc-header">
+      <p class="crumbs">
+        <a href="/">Home</a>
+        <a href="/data/">Data</a>
+      </p>
+      <h1>{article.data.title}</h1>
+      <p class="lede">{article.data.summary}</p>
+      <p class="byline">
+        Published <time datetime={published}>{formatDate(article.data.date)}</time>
+      </p>
+      <ShareLink />
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Base>

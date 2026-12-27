@@ -1,12 +1,17 @@
 import type { APIRoute } from 'astro';
 import { getGuides, guidePath } from '../lib/guides';
 import { pricingChecked } from '../lib/pricing';
+import { getResearch, researchPath } from '../lib/research';
 
 export const GET: APIRoute = async ({ site }) => {
   const origin = site?.href.replace(/\/$/, '') ?? 'https://ai.helmhubtools.com';
   const guides = await getGuides();
+  const research = await getResearch();
   const guideLines = guides
     .map((guide) => `- [${guide.data.title}](${origin}${guidePath(guide.data.slug)}): ${guide.data.summary}`)
+    .join('\n');
+  const researchLines = research
+    .map((article) => `- [${article.data.title}](${origin}${researchPath(article.data.slug)}): ${article.data.summary}`)
     .join('\n');
 
   const body = `# AI Model & Tool Review Hub
@@ -25,6 +30,7 @@ This is a free static site. It does not publish invented benchmark scores. API p
 - [API prices CSV](${origin}/data/api-pricing.csv)
 - [Free tiers JSON](${origin}/data/free-tiers.json)
 - [Free tiers CSV](${origin}/data/free-tiers.csv)
+- [AI answer source domains CSV](${origin}/data/geo-study-source-domains.csv)
 - [Capabilities](${origin}/capabilities/)
 - [Methodology](${origin}/methodology/)
 - [About](${origin}/about/)
@@ -33,6 +39,10 @@ This is a free static site. It does not publish invented benchmark scores. API p
 ## Guides
 
 ${guideLines}
+
+## Research
+
+${researchLines}
 
 ## Optional
 

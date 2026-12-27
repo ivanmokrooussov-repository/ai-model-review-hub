@@ -38,6 +38,7 @@ const structuredData = [
     dateModified: published,
     mainEntityOfPage: pageUrl,
     articleSection: guide.data.category,
+    ...(guide.data.image ? { image: new URL(guide.data.image, Astro.site).href } : {}),
     author: { '@id': personId(Astro.site) },
     publisher: { '@id': organizationId(Astro.site) },
   },
