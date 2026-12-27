@@ -24,7 +24,7 @@ The live calculator and downloadable files are on the [API cost table](/api-pric
 | Google `gemini-3.5-flash-lite` | $0.30 | $0.03 | $2.50 | [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing) |
 | Google `gemini-3.8-flash` | $0.75 | $0.075 | $3.75 | [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing) |
 
-`gpt-4o-mini` shuts down January 14, 2027. `gpt-5.4-nano` shuts down April 1, 2027. `gemini-3.8-flash` rises to $1.50 / $7.50 on January 1, 2027. Haiku 5.5 prompts over 100,000 tokens rise to $0.50 / $2.50.
+`gpt-4o-mini` shuts down January 14, 2027. `gpt-5.4-nano` shuts down April 1, 2027. `gemini-3.8-flash` rises to $1.50 / $7.50 on January 1, 2027. Haiku 5.5 prompts over 100,000 tokens rise to $0.50 / $2.50. The January 1 Gemini change is written up in [Gemini 3.8 Flash API prices double on January 1, 2027](/guides/gemini-price-change-january-2027/).
 
 ## Flagship API prices (USD per 1M tokens, December 27, 2026)
 

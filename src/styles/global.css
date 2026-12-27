@@ -613,6 +613,16 @@ main {
   overflow-wrap: anywhere;
 }
 
+.prose img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 1.2rem 0 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
 .prose hr {
   border: 0;
   border-top: 1px solid var(--line);

@@ -39,6 +39,30 @@ function wrapTables(node: HastNode) {
   }
 }
 
+const imageSizeBySrc: Record<string, { width: number; height: number }> = {
+  '/images/gemini-jan1-price-change.png': { width: 1600, height: 1240 },
+  '/images/geo-study-top-sources.png': { width: 1600, height: 1230 },
+  '/images/geo-study-sources-by-provider.png': { width: 1600, height: 1660 },
+};
+
+export function rehypeResponsiveImages() {
+  return (tree: HastNode) => {
+    visit(tree, (node) => {
+      if (node.type !== 'element' || node.tagName !== 'img') return;
+      const src = node.properties?.src;
+      if (typeof src !== 'string') return;
+      const size = imageSizeBySrc[src];
+      node.properties = node.properties ?? {};
+      if (size) {
+        node.properties.width = size.width;
+        node.properties.height = size.height;
+      }
+      node.properties.loading = 'lazy';
+      node.properties.decoding = 'async';
+    });
+  };
+}
+
 export function rehypeExternalLinks(hosts: string[] = []) {
   const sponsored = new Set(hosts.map((host) => host.toLowerCase().replace(/^www\./, '')));
 

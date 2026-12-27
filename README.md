@@ -15,6 +15,7 @@ The canonical address is `https://ai.helmhubtools.com`. Requests to the Cloudfla
 ## What is on the site
 
 - Guides and comparisons under `/guides/`
+- Research notes under `/research/`
 - API cost table and calculator at `/api-pricing/`
 - Free API tiers at `/free-tiers/`
 - Downloadable datasets at `/data/`
