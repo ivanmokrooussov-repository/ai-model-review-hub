@@ -8,7 +8,7 @@ summary: "What ChatGPT, Claude, Gemini, and Grok list on their $0 plans as of De
 
 **Direct answer.** On the official pricing pages read December 27, 2026, ChatGPT Free is $0 and describes unlimited everyday text chats, subject to abuse guardrails. Claude Free is $0 with usage limits every 5 hours and every week. Gemini Free is $0 and lists Deep Research, image generation, Gemini Live, and Canvas. Grok Free is $0 with limited chat requests. The first paid steps listed that day were ChatGPT Go at $8, Claude Pro at $20 ($17 annual), Google AI Plus at $4.99, and Grok Plus at $8.
 
-**Disclosure.** Some links may earn us a commission, at no extra cost to you. Guides are prepared with AI-assisted editorial testing and checked against official sources. We do not publish fabricated benchmark scores. See the [affiliate disclosure](/affiliate-disclosure/) and [methodology](/methodology/). Links to vendor pricing pages are citations, not affiliate links. The optional [Starter Pack](/pack/) is this site's own download.
+**Disclosure.** Some links may earn us a commission, at no extra cost to you. Guides are drafted with AI assistance and checked against official sources. We do not publish fabricated benchmark scores. See the [affiliate disclosure](/affiliate-disclosure/) and [methodology](/methodology/). Links to vendor pricing pages are citations, not affiliate links. The optional [Starter Pack](/pack/) is this site's own download.
 
 A free chat app is not a free API. Developer free tiers are on [Free API tiers](/free-tiers/).
 

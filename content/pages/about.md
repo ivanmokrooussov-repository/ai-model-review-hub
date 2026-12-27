@@ -19,7 +19,7 @@ This site is not OpenAI, Anthropic, Google, xAI, DeepSeek, or Perplexity, and it
 
 1. Start with a practical question, such as which free chat plan is enough for daily email.
 2. Read the vendor's own pricing or help page and write down the date.
-3. When the question is about writing quality, the existing email notes describe structured try-outs of ordinary tasks. Those notes are not laboratory scores.
+3. When the question is about writing quality, the guide compares published plan limits and workflow fit. It does not publish a writing score.
 4. Draft the page with AI assistance, then check every price, date, and plan name against the sources listed at the bottom of the guide.
 5. Publish the check date on the page. If a vendor changes a price, the guide is a snapshot until it is updated.
 

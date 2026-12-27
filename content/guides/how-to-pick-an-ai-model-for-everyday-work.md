@@ -8,7 +8,7 @@ summary: "A three-tier way to match everyday work to a free chat app, a budget A
 
 **Direct answer.** Use a free chat app for interactive daily work, a budget API such as gpt-6-luna or Claude Haiku 5.5 when the job is repeatable, and a flagship model only when the task needs deeper reasoning. On December 27, 2026, those two budget APIs both list $0.10 input and $0.50 output per million tokens.
 
-**Disclosure.** Some links may earn us a commission, at no extra cost to you. Guides are prepared with AI-assisted editorial testing and checked against official sources. We do not publish fabricated benchmark scores. See the [affiliate disclosure](/affiliate-disclosure/) and [methodology](/methodology/). Vendor links on this page are citations, not affiliate links. The optional [Starter Pack](/pack/) is this site's own download. API prices below were read on December 27, 2026.
+**Disclosure.** Some links may earn us a commission, at no extra cost to you. Guides are drafted with AI assistance and checked against official sources. We do not publish fabricated benchmark scores. See the [affiliate disclosure](/affiliate-disclosure/) and [methodology](/methodology/). Vendor links on this page are citations, not affiliate links. The optional [Starter Pack](/pack/) is this site's own download. API prices below were read on December 27, 2026.
 
 Most people waste money on AI in one of two ways: paying $20–$200/month for flagship subscriptions when a free tier would handle 80% of their week, or calling expensive reasoning APIs for simple text formatting that a `$0.10/1M` model handles just as cleanly.
 
@@ -18,7 +18,7 @@ Here is a practical three-tier way to choose the right model for everyday solo o
 
 ## The Three-Tier Model Framework
 
-| Tier | Representative Options (Nov 2026) | Best Everyday Tasks | What to Avoid |
+| Tier | Representative Options (December 27, 2026) | Best Everyday Tasks | What to Avoid |
 | --- | --- | --- | --- |
 | **Tier 1: Fast and cheap** | ChatGPT Free, Gemini Free, `gpt-6-luna` ($0.10/$0.50), Claude Haiku 5.5 ($0.10/$0.50), `gemini-3.5-flash-lite` ($0.30/$2.50 paid) | Email drafts, formatting notes, extracting columns, tagging tickets, summarizing short articles | Multi-step legal or financial analysis without a human check |
 | **Tier 2: Everyday workhorses** | Claude Free/Pro (Sonnet), Claude Sonnet 5.5 ($2/$10), `gpt-6.1-terra` ($1/$5), `grok-4.3` ($1.25/$2.50), `gemini-4-hydrogen` ($1.50/$7.50) | Client reports, tone rewrites, SOPs, spreadsheet formulas | Repeating 100K+ token prompts without caching when a short extract is enough |

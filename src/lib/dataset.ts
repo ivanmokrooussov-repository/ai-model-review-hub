@@ -26,6 +26,7 @@ export function apiPricingDataset() {
     datasetVersion: apiPricing.datasetVersion,
     license: apiPricing.license,
     note: apiPricing.note,
+    upcomingChanges: apiPricing.upcomingChanges,
     methodology: apiPricing.methodology,
     sources: apiPricing.sources,
     models: apiPricing.models,

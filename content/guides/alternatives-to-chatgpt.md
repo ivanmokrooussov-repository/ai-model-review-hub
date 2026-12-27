@@ -8,7 +8,7 @@ summary: "A December 27, 2026 reading of official pages for Claude, the Gemini A
 
 **Verdict.** ChatGPT Free is $0 per month, and its pricing page says everyday text chats are unlimited, subject to abuse guardrails. When that plan's limits are the problem, Claude Free is a $0 chat alternative with Sonnet and Haiku and a usage limit every 5 hours and every week. When the job is an API rather than a chat subscription, the Gemini API pricing page lists input and output as free of charge on its free tier, and the lowest matching standard list rates on the OpenAI and Anthropic API pages are both $0.10 input and $0.50 output per million tokens. This is not a quality ranking.
 
-**Disclosure.** Some links may earn us a commission, at no extra cost to you. Guides are prepared with AI-assisted editorial testing and checked against official sources. We do not publish fabricated benchmark scores. See the [affiliate disclosure](/affiliate-disclosure/) and [methodology](/methodology/). Links to OpenAI, Anthropic, Google, DeepSeek, and xAI on this page are citations. They are not affiliate links. The optional [Starter Pack](/pack/) is this site's own download, not a third-party offer. Plan facts and prices were read on December 27, 2026 from the pages linked below.
+**Disclosure.** Some links may earn us a commission, at no extra cost to you. Guides are drafted with AI assistance and checked against official sources. We do not publish fabricated benchmark scores. See the [affiliate disclosure](/affiliate-disclosure/) and [methodology](/methodology/). Links to OpenAI, Anthropic, Google, DeepSeek, and xAI on this page are citations. They are not affiliate links. The optional [Starter Pack](/pack/) is this site's own download, not a third-party offer. Plan facts and prices were read on December 27, 2026 from the pages linked below.
 
 The [email writing guide](/guides/best-ai-for-writing-emails-2026/) and the [free chat guide](/guides/best-free-ai-chat-options-2026/) cover consumer plans in more detail. They are not repeated here.
 
@@ -38,7 +38,7 @@ The [email writing guide](/guides/best-ai-for-writing-emails-2026/) and the [fre
     <tr>
       <th scope="row">Gemini API free tier</th>
       <td>Free of charge for input and output on the models named in the next column.</td>
-      <td><code>gemini-3.5-flash-lite</code>, <code>gemini-helium</code>, and <code>gemini-4-hydrogen</code> list free-tier tokens as free of charge, and "Used to improve our products: Yes." Paid list rates start at $0.30 input and $2.50 output for flash-lite.</td>
+      <td><code>gemini-3.5-flash-lite</code>, <code>gemini-helium</code>, <code>gemini-4-hydrogen</code>, and <code>gemini-3.8-flash</code> list free-tier tokens as free of charge, and "Used to improve our products: Yes." Paid list rates start at $0.30 input and $2.50 output for flash-lite. <code>gemini-3.8-flash</code> is $0.75 / $3.75 through December 31, 2026.</td>
       <td>You are calling an API, not opening a chat app. The rate-limits page does not print a numeric cap for flash-lite. See [Best free LLM APIs](/guides/best-free-llm-apis-december-2026/).</td>
     </tr>
     <tr>

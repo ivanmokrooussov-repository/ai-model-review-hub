@@ -8,7 +8,7 @@ summary: "Official per-1M-token API list prices checked December 27, 2026, with 
 
 **Direct answer.** On the official pages read December 27, 2026, the lowest current Standard list rates in this comparison are **gpt-6-luna** and **Claude Haiku 5.5**, both at **$0.10 input / $0.50 output** per million tokens. **deepseek-flash** is **$0.15 / $0.60** off-peak. This is a price list, not a quality ranking.
 
-**Disclosure.** Some links may earn us a commission, at no extra cost to you. Guides are prepared with AI-assisted editorial testing and checked against official sources. We do not publish fabricated benchmark scores. See the [affiliate disclosure](/affiliate-disclosure/) and [methodology](/methodology/). Links to OpenAI, Anthropic, Google, xAI, and DeepSeek on this page are citations to pages those companies publish. They are not affiliate links. The optional [Starter Pack](/pack/) is this site's own download. Every price below was read on December 27, 2026.
+**Disclosure.** Some links may earn us a commission, at no extra cost to you. Guides are drafted with AI assistance and checked against official sources. We do not publish fabricated benchmark scores. See the [affiliate disclosure](/affiliate-disclosure/) and [methodology](/methodology/). Links to OpenAI, Anthropic, Google, xAI, and DeepSeek on this page are citations to pages those companies publish. They are not affiliate links. The optional [Starter Pack](/pack/) is this site's own download. Every price below was read on December 27, 2026.
 
 The live calculator and downloadable files are on the [API cost table](/api-pricing/) and the [data page](/data/). The arithmetic walkthrough is in [How to calculate an LLM API bill](/guides/how-to-calculate-llm-api-cost/).
 

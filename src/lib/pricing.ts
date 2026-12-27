@@ -34,6 +34,7 @@ export type Workload = {
 
 export const pricingChecked = data.checked;
 export const pricingNote = data.note;
+export const pricingUpcomingChanges = data.upcomingChanges;
 export const pricingDatasetVersion = data.datasetVersion;
 export const pricingMethodology = data.methodology;
 export const pricingSources = data.sources as SourceRef[];

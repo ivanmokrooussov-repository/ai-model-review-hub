@@ -3,6 +3,9 @@
   "datasetVersion": "2026-12-27",
   "license": "Facts on this page may be reused with attribution. Cite the dataset URL and the checked date.",
   "note": "USD list prices per 1 million tokens, copied from official provider pages on December 27, 2026. Monthly estimates are arithmetic from those rates. They are not vendor quotes.",
+  "upcomingChanges": [
+    "Google's Gemini Developer API pricing page, read December 27, 2026, says that starting January 12, 2027, cache writes on all Gemini 4 models cost 1.25x the service tier's base input rate. The page says prompt caching then uses a default minimum 5-minute TTL for the 95% read discount, and that cache writes can be opted out of ahead of time."
+  ],
   "methodology": {
     "unit": "USD per 1,000,000 tokens",
     "tier": "Standard / default paid list rate for short or base context, unless the row notes otherwise",

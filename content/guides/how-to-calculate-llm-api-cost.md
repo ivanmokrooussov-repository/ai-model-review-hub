@@ -8,7 +8,7 @@ summary: "A step-by-step way to turn list prices per million tokens into a month
 
 **Direct answer.** Multiply tokens by the list price and divide by 1,000,000. For 1,000 requests of 1,500 input tokens and 500 output tokens, gpt-6-luna and Claude Haiku 5.5 each cost **$0.40** at the December 27, 2026 Standard rates. You can recompute the same numbers on the [API cost table](/api-pricing/).
 
-**Disclosure.** Some links may earn us a commission, at no extra cost to you. Guides are prepared with AI-assisted editorial testing and checked against official sources. We do not publish fabricated benchmark scores. See the [affiliate disclosure](/affiliate-disclosure/) and [methodology](/methodology/). Links to vendor pricing pages are citations, not affiliate links. The optional [Starter Pack](/pack/) is this site's own download. Prices were read on December 27, 2026.
+**Disclosure.** Some links may earn us a commission, at no extra cost to you. Guides are drafted with AI assistance and checked against official sources. We do not publish fabricated benchmark scores. See the [affiliate disclosure](/affiliate-disclosure/) and [methodology](/methodology/). Links to vendor pricing pages are citations, not affiliate links. The optional [Starter Pack](/pack/) is this site's own download. Prices were read on December 27, 2026.
 
 ## The formula
 
@@ -61,7 +61,7 @@ On gpt-6-luna, cached input is $0.01 per million tokens instead of $0.10. If hal
 - Output: 0.5 × $0.50 = $0.25
 - Total: **$0.3325**, which the calculator rounds for display
 
-Cache writes can cost extra on some OpenAI models. This example prices cache hits only.
+Cache writes can cost extra on some OpenAI models. Google's Gemini pricing page also says that starting January 12, 2027, cache writes on all Gemini 4 models cost 1.25x the service tier's base input rate. This example prices cache hits only.
 
 ## Batch savings
 

@@ -3,7 +3,7 @@ title: "Methodology"
 description: "How API prices and free-tier facts are gathered, checked, dated, and published as a downloadable dataset."
 ---
 
-This page is the testing, dataset, and AI-content disclosure for AI Model & Tool Review Hub. Read it with the [affiliate disclosure](/affiliate-disclosure/).
+This page is the dataset and AI-content disclosure for AI Model & Tool Review Hub. Read it with the [affiliate disclosure](/affiliate-disclosure/).
 
 ## Official sources come first
 
@@ -35,7 +35,7 @@ Deprecated OpenAI models that no longer appear on the flagship pricing table are
 AI tools are used while producing the site. That covers two jobs, kept separate:
 
 - **Drafting.** An assistant helps outline and draft a page. The prices and plan limits are then checked against the linked sources.
-- **Try-outs.** Existing email notes describe giving several assistants the same ordinary tasks. Those notes are structured comparisons. They are not laboratory benchmarks, and they are not turned into scores.
+- **No undocumented tests.** This site does not publish writing-test results unless the page names the tasks, the date, and what was actually run. The email guide compares published plan limits. It does not claim a writing test.
 
 ## No fabricated scores
 

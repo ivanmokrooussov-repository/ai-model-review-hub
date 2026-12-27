@@ -13,6 +13,8 @@ import {
   exampleWorkload,
   modelsByCost,
   pricingChecked,
+  pricingNote,
+  pricingUpcomingChanges,
   pricingSources,
   providers,
   sourceById,
@@ -111,6 +113,12 @@ const structuredData = [
         Direct answer: for 1,000 requests of 1,500 input and 500 output tokens, gpt-6-luna and Claude Haiku 5.5 each cost
         about $0.40 at the December 27, 2026 list rates. Change the workload below. The math runs in your browser.
       </p>
+      <p class="fine">{pricingNote}</p>
+      {
+        pricingUpcomingChanges.map((change) => (
+          <p class="fine">{change}</p>
+        ))
+      }
       <ShareLink label="Copy link to this calculator view" />
     </header>
 

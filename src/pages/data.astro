@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import { citeApiPricing, citeFreeTiers } from '../lib/dataset';
 import { formatDate } from '../lib/format';
 import { breadcrumbJsonLd } from '../lib/identity';
-import { pricingChecked } from '../lib/pricing';
+import { pricingChecked, pricingUpcomingChanges } from '../lib/pricing';
 import freeTierData from '../data/free-tiers.json';
 
 const checkedLabel = formatDate(new Date(`${pricingChecked}T00:00:00Z`));
@@ -41,6 +41,11 @@ const description =
         USD per 1 million tokens, with source IDs, batch rates where published, and the December 27, 2026 check date.
         Human-readable table: <a href="/api-pricing/">API Cost Table</a>.
       </p>
+      {
+        pricingUpcomingChanges.map((change) => (
+          <p>{change}</p>
+        ))
+      }
       <p>
         <a href="/data/api-pricing.json">api-pricing.json</a>
         ·
