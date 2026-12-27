@@ -21,13 +21,13 @@ function paramNumber(params: URLSearchParams, key: string, fallback: string): st
 }
 
 export function initPricingCalculator(root: HTMLElement) {
-  const requests = root.querySelector<HTMLInputElement>('[data-requests]');
+  const requests = root.querySelector<HTMLInputElement>('input[data-requests]');
   const requestsRange = root.querySelector<HTMLInputElement>('[data-requests-range]');
-  const inputTokens = root.querySelector<HTMLInputElement>('[data-input-tokens]');
+  const inputTokens = root.querySelector<HTMLInputElement>('input[data-input-tokens]');
   const inputRange = root.querySelector<HTMLInputElement>('[data-input-range]');
-  const outputTokens = root.querySelector<HTMLInputElement>('[data-output-tokens]');
+  const outputTokens = root.querySelector<HTMLInputElement>('input[data-output-tokens]');
   const outputRange = root.querySelector<HTMLInputElement>('[data-output-range]');
-  const cachePercent = root.querySelector<HTMLInputElement>('[data-cache-percent]');
+  const cachePercent = root.querySelector<HTMLInputElement>('input[data-cache-percent]');
   const cacheRange = root.querySelector<HTMLInputElement>('[data-cache-range]');
   const summary = root.querySelector<HTMLElement>('[data-workload-summary]');
   const cheapest = root.querySelector<HTMLElement>('[data-cheapest]');
@@ -158,9 +158,9 @@ export function initPricingCalculator(root: HTMLElement) {
 
   root.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((button) => {
     button.addEventListener('click', () => {
-      const r = button.dataset.requests;
-      const i = button.dataset.input;
-      const o = button.dataset.output;
+      const r = button.dataset.presetRequests;
+      const i = button.dataset.presetInput;
+      const o = button.dataset.presetOutput;
       if (r) requests.value = r;
       if (i) inputTokens.value = i;
       if (o) outputTokens.value = o;
