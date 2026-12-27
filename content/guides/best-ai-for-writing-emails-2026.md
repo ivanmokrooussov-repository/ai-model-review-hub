@@ -18,7 +18,7 @@ Writing email is a common everyday use for an AI assistant. The useful differenc
 | --- | --- | --- | --- | --- |
 | **ChatGPT (OpenAI)** | Unlimited everyday text chats, subject to abuse guardrails. Limited uploads, image creation, voice, deep research, memory, and Codex on desktop. | **Go:** $8/mo · **Plus:** $20/mo | The pricing page does not list a native Gmail or Outlook compose button. Drafts are copied into the mail client. | Everyday text chat on Free |
 | **Claude (Anthropic)** | Limited usage every 5 hours and every week. Sonnet and Haiku: Yes. Opus: No. Projects: up to 5. | **Pro:** $20/mo ($17/mo billed annually) | Claude for Microsoft 365 is marked No on Free and Yes on Pro. | Projects and a 5-hour plus weekly limit |
-| **Gemini (Google)** | $0 with a Google Account. The subscriptions page lists auto model selection, image generation and editing, Deep Research, Gemini Live, Canvas, and Skills, and says the free plan includes Gemini Helium. | **Google AI Plus:** $4.99/mo · **AI Pro:** $19.99/mo | Google AI Plus lists Gemini in Gmail. Google AI Pro lists Gemini in Docs, Sheets, Drive, Slides, and more. | Gemini app on Free; Gmail on Plus |
+| **Gemini (Google)** | $0 with a Google Account. Deep Research and Gemini Live are included. Gemini in Gmail is not included. | **Google AI Plus:** $4.99/mo · **AI Pro:** $19.99/mo | Google AI Plus lists Gemini in Gmail. Google AI Pro lists Gemini in Docs, Sheets, Drive, Slides, and more. | Gemini app on Free; Gmail on Plus |
 | **Grok (xAI)** | Limited chat requests and limited Grok Build agent requests. The pricing page does not name a weekly period. | **Plus:** $8/mo · **Premium:** $30/mo | The pricing page does not list a native Gmail or Outlook compose button. | Limited chat on Free |
 
 *Sources: official pricing pages checked December 27, 2026 (links at bottom).*
@@ -39,10 +39,10 @@ These notes follow the official plan pages. They are not the result of a writing
 - Pro is $20/month, or $17/month with the annual discount. Pro marks Claude for Microsoft 365 as Yes.
 
 ### Gemini Free and Google AI Plus
-- Free is $0 with a Google Account and lists the Gemini app features above, including Gemini Helium.
+- Free is $0 with a Google Account. Deep Research and Gemini Live are included. Gemini in Gmail is not included.
+- The Gemini subscriptions page showed more than one Free feature list on December 27, 2026, so this guide uses only those shared facts.
 - Google AI Plus is $4.99/month and lists Gemini in Gmail and 400 GB of storage.
 - Google AI Pro is $19.99/month and lists Gemini in Docs, Sheets, Drive, Slides, and more.
-- Free Gemini is the standalone Gemini app. The subscriptions page does not list Gemini in Gmail on the $0 plan.
 
 ### Grok Free
 - The pricing page lists limited chat requests and limited Grok Build agent requests.
