@@ -2,6 +2,7 @@
 import { getEntry, render } from 'astro:content';
 import { gumroadUrl, isHttpUrl, packName, packPrice } from '../config';
 import Base from '../layouts/Base.astro';
+import { breadcrumbJsonLd } from '../lib/identity';
 
 const entry = await getEntry('pages', 'pack');
 if (!entry) throw new Error('Missing content/pages/pack.md');
@@ -9,7 +10,30 @@ const { Content } = await render(entry);
 const linked = isHttpUrl(gumroadUrl);
 ---
 
-<Base title={packName} description={entry.data.description} path="/pack/">
+<Base
+  title={packName}
+  description={entry.data.description}
+  path="/pack/"
+  structuredData={[
+    breadcrumbJsonLd(Astro.site, [
+      { name: 'Home', path: '/' },
+      { name: packName, path: '/pack/' },
+    ]),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: packName,
+      description: entry.data.description,
+      offers: {
+        '@type': 'Offer',
+        price: '2.99',
+        priceCurrency: 'USD',
+        url: gumroadUrl,
+        availability: 'https://schema.org/InStock',
+      },
+    },
+  ]}
+>
   <div class="wrap">
     <section class="pack-hero">
       <img
@@ -37,10 +61,7 @@ const linked = isHttpUrl(gumroadUrl);
           linked ? (
             <p class="fine">Checkout happens on Gumroad. This site never asks for a card number.</p>
           ) : (
-            <p class="placeholder-note">
-              The buy button points at the placeholder <code>{gumroadUrl}</code>. Replace it in <code>src/config.ts</code>{' '}
-              with your Gumroad link, including <code>https://</code>, before you announce the page.
-            </p>
+            <p class="fine">Checkout is not available on this page right now.</p>
           )
         }
       </div>

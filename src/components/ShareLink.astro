@@ -1,0 +1,28 @@
+---
+interface Props {
+  label?: string;
+}
+
+const { label = 'Copy link to this page' } = Astro.props;
+---
+
+<p class="share-row">
+  <button class="reset-btn" type="button" data-copy-link>{label}</button>
+  <span class="fine" data-copy-link-status hidden>Link copied.</span>
+</p>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-copy-link]');
+  const status = document.querySelector<HTMLElement>('[data-copy-link-status]');
+  button?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      if (status) status.hidden = false;
+    } catch {
+      if (status) {
+        status.hidden = false;
+        status.textContent = 'Copy failed. Copy the address bar instead.';
+      }
+    }
+  });
+</script>

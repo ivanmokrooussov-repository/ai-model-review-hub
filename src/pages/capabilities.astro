@@ -1,6 +1,8 @@
 ---
+import ShareLink from '../components/ShareLink.astro';
 import Base from '../layouts/Base.astro';
 import { formatDate } from '../lib/format';
+import { breadcrumbJsonLd } from '../lib/identity';
 import capabilitiesData from '../data/capabilities.json';
 
 const checkedLabel = formatDate(new Date(`${capabilitiesData.checked}T00:00:00Z`));
@@ -8,15 +10,27 @@ const description =
   'High-level capability matrix for major LLM models: context window, vision, tools, reasoning strength, and notes.';
 ---
 
-<Base title="Model Capabilities Matrix" description={description} path="/capabilities/">
+<Base
+  title="Model Capabilities Matrix"
+  description={description}
+  path="/capabilities/"
+  structuredData={[
+    breadcrumbJsonLd(Astro.site, [
+      { name: 'Home', path: '/' },
+      { name: 'Capabilities', path: '/capabilities/' },
+    ]),
+  ]}
+>
   <div class="wrap doc">
     <header class="doc-header">
       <p class="eyebrow">Checked {checkedLabel}</p>
       <h1>Model Capabilities Matrix</h1>
       <p class="lede">
         A practical overview of what each model can do. Values are typical for the current generation and are meant for
-        quick comparison, not exhaustive specifications.
+        quick comparison, not exhaustive specifications. These rows were last checked on the date above. They were not
+        re-verified on December 27, 2026.
       </p>
+      <ShareLink />
     </header>
 
     <p class="swipe-hint">Swipe sideways to see every column.</p>

@@ -1,56 +1,56 @@
 ---
-title: "Best Free AI Chat Options Compared (November 2026): Real Limits & Paid Upgrades"
+title: "Best Free AI Chat Options Compared (December 2026): Real Limits and Paid Upgrades"
 slug: "best-free-ai-chat-options-2026"
-date: "2026-11-25"
+date: "2026-12-27"
 category: "Free Tiers"
-summary: "What ChatGPT, Claude, Gemini, Grok, and Perplexity actually include for $0/month in November 2026—and when paying $5–$20/month makes sense."
+summary: "What ChatGPT, Claude, Gemini, and Grok list on their $0 plans as of December 27, 2026, plus the first paid step up. Perplexity rows keep the November 25, 2026 date because those pages could not be re-read today."
 ---
 
-> **Affiliate Disclosure (Placeholder):** *[AFFILIATE_DISCLOSURE: Insert final wording here once partner links are added — e.g., "Some links on this page may earn us a commission at no extra cost to you. See our Affiliate Disclosure page for details."]*
->
-> **AI Content & Testing Disclosure:** Plan caps, feature lists, and entry upgrade prices below were verified against official pricing and FAQ pages on November 25, 2026. This article was compiled using our site's AI-assisted editorial workflow without fabricated performance scores.
+**Direct answer.** On the official pricing pages read December 27, 2026, ChatGPT Free is $0 and describes unlimited everyday text chats, subject to abuse guardrails. Claude Free is $0 with usage limits every 5 hours and every week. Gemini Free is $0 with a Google Account, includes Deep Research and Gemini Live, and does not include Gemini in Gmail. Grok Free is $0 with limited chat requests. The first paid steps listed that day were ChatGPT Go at $8, Claude Pro at $20 ($17 annual), Google AI Plus at $4.99, and Grok Plus at $8.
 
-Every major AI chat app advertises a `$0` plan in late 2026, yet "free" means five very different things depending on which company you pick. One gives you unlimited plain text, another gives you code-running Artifacts with strict 5-hour caps, and another bundles Deep Research but gates Gmail integration behind a paid tier.
+**Disclosure.** Some links may earn us a commission, at no extra cost to you. Guides are drafted with AI assistance and checked against official sources. We do not publish fabricated benchmark scores. See the [affiliate disclosure](/affiliate-disclosure/) and [methodology](/methodology/). Links to vendor pricing pages are citations, not affiliate links. The optional [Starter Pack](/pack/) is this site's own download.
 
----
+A free chat app is not a free API. Developer free tiers are on [Free API tiers](/free-tiers/).
 
-## Free Tier Breakdown (Checked November 25, 2026)
+## Free chat plans checked December 27, 2026
 
-| Platform | Text Chat Limits ($0 Plan) | Standout Free Features | Key Missing Features / Catch | Lowest Paid Upgrade (USD) |
-| --- | --- | --- | --- | --- |
-| **ChatGPT (OpenAI)** | Unlimited everyday text chats (abuse guardrails apply) | Image creation, file uploads, voice, data analysis, memory (with separate caps) | Advanced reasoning, uploads, and images hit per-tool limits | **Go:** $8/mo · **Plus:** $20/mo |
-| **Claude (Anthropic)** | Rolling 5-hour and weekly usage limits | Sonnet & Haiku models, web search, code execution, Artifacts, up to 5 Projects | Opus models excluded; heavy sessions hit 5-hr lockouts | **Pro:** $20/mo ($17/mo annual) |
-| **Gemini (Google)** | 5-hour + weekly refresh limits (Flash-Lite model) | Deep Research, image generation/editing, Gemini Live, Canvas, Gems | **No Gemini inside Gmail or Docs** on Free tier | **AI Plus:** $4.99/mo · **AI Pro:** $19.99/mo |
-| **Grok (xAI)** | Limited weekly chat & agent requests | Direct web/X context and fast drafting inside Grok | Weekly cap refreshes once per week; shared pool on paid Cursor/Grok tiers | **Plus:** $8/mo · **Premium:** $30/mo |
-| **Perplexity** | Unlimited basic cited searches; limited daily advanced searches | Inline web citations on every answer | Free plan locks you to one default model and caps multi-step searches | **Pro:** $17/mo (billed annually) |
-| **DeepSeek** | No standard free consumer chat tier listed on API docs | Pay-as-you-go API (`deepseek-flash` $0.15/$0.60 off-peak per 1M) | Requires API key / third-party UI rather than consumer subscription | Pay-as-you-go API |
+| Platform | $0 plan, as the official page describes it | First paid step listed | Source |
+| --- | --- | --- | --- |
+| ChatGPT | $0. Unlimited everyday text chats, subject to abuse guardrails. Limited uploads, image creation, voice, deep research, memory, and Codex on desktop. GPT-6.1 Terra, GPT-6 Luna, and GPT-5 Thinking Mini are marked Yes. GPT-6.3 Astra is marked No. | Go: $8/month. Plus: $20/month. | [ChatGPT pricing](https://chatgpt.com/pricing/) |
+| Claude | $0. Free for everyone. Limited usage every 5 hours and every week. Sonnet and Haiku: Yes. Opus: No. Projects: up to 5. Artifacts, web search, memory, and code execution: Yes. | Pro: $20/month, or $17/month with the annual discount. | [Claude pricing](https://claude.com/pricing) |
+| Gemini | $0 with a Google Account. Deep Research and Gemini Live are included. Gemini in Gmail is not included. The subscriptions page showed more than one Free feature list on December 27, 2026, so this row uses only those shared facts. | Google AI Plus: $4.99/month, which lists Gemini in Gmail. Google AI Pro: $19.99/month. | [Gemini subscriptions](https://gemini.google/subscriptions/) |
+| Grok | $0. Limited chat requests and limited Grok Build agent requests. API access is marked not included. | Plus: $8/month. Premium: $30/month. | [Grok pricing](https://grok.com/pricing) |
 
----
+## Perplexity, last checked November 25, 2026
 
-## Which Free Tool Should You Use for Each Job?
+The Perplexity pricing and help pages could not be re-read on December 27, 2026. The November 25, 2026 snapshot on this site said the free plan included unlimited basic cited searches and limited daily advanced searches, and that Pro was $17/month billed annually. Treat that row as stale until the official page is read again. Source previously used: [Perplexity pricing](https://www.perplexity.ai/hub/pricing).
 
-1. **Daily brainstorming, quick Q&A, and text drafting:** Start with **ChatGPT Free** because everyday text chats have no hard 5-hour lockout.
-2. **Structured documents, interactive web previews (Artifacts), and clean writing:** Use **Claude Free**, saving your allowance for longer editing or coding sessions where Artifacts shine.
-3. **Source-cited fact lookups:** Use **Perplexity Free** when you want clickable footnotes instead of unverified memory.
-4. **Google ecosystem research & Canvas drafts:** Use **Gemini Free**, and consider **Google AI Plus ($4.99/mo)** only if you specifically want Gemini embedded inside Gmail and Docs.
-5. **Fast summaries & social/news context:** Use **Grok Free** within its weekly allowance, or pay $8/mo (Plus) for higher limits.
+## Which free chat app fits which job
 
----
+1. **Everyday text drafting:** ChatGPT Free, because the pricing page still describes unlimited everyday text chats.
+2. **Projects, Artifacts, and a second chat app:** Claude Free, within the 5-hour and weekly limits.
+3. **Gemini without paying:** Gemini Free is $0 with a Google Account and includes Deep Research and Gemini Live. Use Google AI Plus only if you need Gemini in Gmail.
+4. **Grok chat:** Grok Free, within the limited requests the pricing page describes.
 
-## When Should You Actually Pay?
+## When paying is the next step
 
-Do not subscribe to three $20/month plans at once. Stay on `$0` until you hit a recurring wall in **one** workflow:
-- If you hit **file/image/reasoning limits** every workday in ChatGPT -> test **Go ($8/mo)** or **Plus ($20/mo)**.
-- If you constantly hit **5-hour caps** in Claude -> **Pro ($17/mo annual or $20/mo monthly)** adds 5x+ usage plus Opus and scheduled tasks.
-- If you want **AI inside Gmail/Docs** -> **Google AI Plus ($4.99/mo)** is currently the lowest-priced entry point.
-- If you run **automated scripts or batch tasks** -> skip consumer subscriptions and use a pay-as-you-go API key (`gpt-6-luna`, `Claude Haiku 5.5`, or `gemini-3.5-flash-lite`), which often costs under $2/month for light solo volume.
+Stay on $0 until one workflow hits a recurring wall.
 
----
+- ChatGPT file, image, or tool limits: Go at $8 or Plus at $20.
+- Claude 5-hour caps: Pro at $20, or $17 on the annual bill.
+- Gemini inside Gmail: Google AI Plus at $4.99.
+- Repeatable scripts: skip chat subscriptions and price an API on the [API cost table](/api-pricing/).
 
-## Official Sources Checked (November 25, 2026)
-- OpenAI Help Center — ChatGPT Free Tier FAQ: https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq
-- ChatGPT Plans & Pricing: https://chatgpt.com/pricing/
-- Anthropic — Claude Pricing: https://claude.com/pricing
-- Perplexity Pricing: https://www.perplexity.ai/hub/pricing
-- DeepSeek API Pricing: https://api-docs.deepseek.com/quick_start/pricing/
-- ChatGPT / Claude / Gemini / Grok Official Plan Comparison (Nov 2026): https://www.indiehackers.com/post/which-ai-subscription-is-worth-it-chatgpt-vs-claude-vs-gemini-vs-grok-checked-on-the-official-pricing-pages-92K1yJkyJsT4WnLMcCQ3
+## Official sources
+
+Checked December 27, 2026:
+
+- [ChatGPT pricing](https://chatgpt.com/pricing/)
+- [Claude pricing](https://claude.com/pricing)
+- [Gemini subscriptions](https://gemini.google/subscriptions/)
+- [Google AI plans](https://one.google.com/about/google-ai-plans/)
+- [Grok pricing](https://grok.com/pricing)
+
+Checked November 25, 2026, not re-verified today:
+
+- [Perplexity pricing](https://www.perplexity.ai/hub/pricing)

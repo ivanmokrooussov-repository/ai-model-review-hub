@@ -1,38 +1,52 @@
 ---
 title: "Methodology"
-description: "How guides are tested: official vendor pages, AI-assisted editorial try-outs, and no fabricated benchmark scores."
+description: "How API prices and free-tier facts are gathered, checked, dated, and published as a downloadable dataset."
 ---
 
-This page is the testing and AI-content disclosure for AI Model & Tool Review Hub. Read it with the [affiliate disclosure](/affiliate-disclosure/).
+This page is the dataset and AI-content disclosure for AI Model & Tool Review Hub. Read it with the [affiliate disclosure](/affiliate-disclosure/).
 
 ## Official sources come first
 
-Plan names, free-tier limits, and API prices are taken from the provider's own pricing page, help center, or API documentation. Each guide lists those links and the date we checked them. The launch guides were checked on November 25, 2026.
+Plan names, free-tier limits, and API prices are taken from the provider's own pricing page, help center, model page, or API documentation. Each figure on the [API cost table](/api-pricing/) and [free-tier table](/free-tiers/) links to the page it was copied from. The current dataset was checked on December 27, 2026.
 
-If a number on this site disagrees with the vendor's current page, trust the vendor page. Then tell us on the [Gumroad profile](https://mokrooussov.gumroad.com), and we will correct the guide.
+If a number on this site disagrees with the vendor's current page, trust the vendor page. Then write to [hello@helmhubtools.com](mailto:hello@helmhubtools.com) so the figure can be corrected.
 
-## AI-assisted editorial testing
+## How the price dataset is built
 
-We use AI tools while producing the site. That covers two jobs, and we keep them separate:
+1. Open the official pricing or model page for the exact SKU.
+2. Copy the standard paid list rate in USD per 1 million tokens. Record cached-input and batch rates only when that page publishes them.
+3. Record the source URL and the check date on the row.
+4. Leave a field blank when the provider does not publish that number. Do not borrow a sibling model's price.
+5. Compute monthly examples with the published formula. Those totals are arithmetic, not vendor quotes.
+6. Publish the same rows as HTML, [JSON](/data/api-pricing.json), and [CSV](/data/api-pricing.csv).
 
-- **Drafting.** An assistant helps outline and draft a guide. A person checks the draft before it is published.
-- **Try-outs.** For notes about tone or structure, we give several assistants the same ordinary tasks. The email guide, for example, uses a short client update, a polite invoice reminder, a vendor inquiry, and a reply that summarizes a six-message thread.
+The default calculator workload is 1,000 requests, 1,500 input tokens, and 500 output tokens, with no cache. Cache and batch examples are labeled as such.
 
-Try-outs are structured comparisons of real tasks. They are not laboratory benchmarks, and we do not turn them into scores.
+The dataset does not include taxes, tool or search fees, regional premiums unless noted, hidden reasoning tokens, cache-write charges, or enterprise discounts.
+
+## What "checked" means
+
+A checked date means the official page was read on that day and the published number matched the figure on this site. A page is not marked checked merely because the rest of the site was updated.
+
+Deprecated OpenAI models that no longer appear on the flagship pricing table are read from the official model page and the deprecations page.
+
+## AI-assisted editorial work
+
+AI tools are used while producing the site. That covers two jobs, kept separate:
+
+- **Drafting.** An assistant helps outline and draft a page. The prices and plan limits are then checked against the linked sources.
+- **No undocumented tests.** This site does not publish writing-test results unless the page names the tasks, the date, and what was actually run. The email guide compares published plan limits. It does not claim a writing test.
 
 ## No fabricated scores
 
-We do not invent accuracy percentages, win rates, or leaderboard ranks. When a guide says one assistant is a better fit for a job, that sentence is a practical judgment from the try-out and the published price, and the page says so.
+This site does not invent accuracy percentages, win rates, or leaderboard ranks. When a guide says one assistant is a better fit for a job, that sentence is a practical judgment, and the page says so.
 
-API cost examples are arithmetic. The monthly figures use the published price per million tokens and the token counts written next to the example. You can recompute them on the [API cost table](/api-pricing/).
-
-## What we do not claim
+## What this site does not claim
 
 - A guide is a snapshot, not a live feed. Vendors change prices and caps without notice.
-- A pleasant draft is not a fact-checked draft. Read customer-facing text before you send it.
-- Nothing here is legal, financial, tax, or professional advice. The reminder about Canada's anti-spam rules (CASL) in the email guide is a prompt to check the law, not a legal opinion.
-- We do not accept payment to invent a ranking. When a commercial relationship exists, the disclosure pages say so.
+- Nothing here is legal, financial, tax, or professional advice.
+- Rankings are not for sale. When a commercial relationship exists, the disclosure pages say so.
 
 ## Corrections
 
-If you spot a stale price or a broken source link, write through the [Gumroad profile](https://mokrooussov.gumroad.com). Include the guide address and the official page you checked.
+If you spot a stale price or a broken source link, write to [hello@helmhubtools.com](mailto:hello@helmhubtools.com). Include the page address and the official page you checked.

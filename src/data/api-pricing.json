@@ -1,186 +1,429 @@
 {
-  "checked": "2026-12-25",
-  "note": "USD list prices per 1 million tokens, verified against official provider pages and major aggregators on December 25, 2026. Edit the numbers here to update the API cost table. The long-form guide is a separate Markdown file.",
+  "checked": "2026-12-27",
+  "datasetVersion": "2026-12-27",
+  "license": "Facts on this page may be reused with attribution. Cite the dataset URL and the checked date.",
+  "note": "USD list prices per 1 million tokens, copied from official provider pages on December 27, 2026. Monthly estimates are arithmetic from those rates. They are not vendor quotes.",
+  "upcomingChanges": [
+    "Google's Gemini Developer API pricing page, read December 27, 2026, says that starting January 12, 2027, cache writes on all Gemini 4 models cost 1.25x the service tier's base input rate. The page says prompt caching then uses a default minimum 5-minute TTL for the 95% read discount, and that cache writes can be opted out of ahead of time."
+  ],
+  "methodology": {
+    "unit": "USD per 1,000,000 tokens",
+    "tier": "Standard / default paid list rate for short or base context, unless the row notes otherwise",
+    "cachedInput": "Published cache-hit or cached-input rate. A blank cached rate means this dataset does not have a published cache-hit number for that row.",
+    "batch": "Published batch or async discount, when the provider lists one. Batch is not applied in the default calculator.",
+    "exclusions": [
+      "Taxes",
+      "Tool, search, and grounding fees",
+      "Regional or US-only inference premiums unless noted",
+      "Hidden reasoning tokens billed as output",
+      "Cache-write charges",
+      "Volume or enterprise discounts"
+    ],
+    "workloadDefault": {
+      "requests": 1000,
+      "inputTokens": 1500,
+      "outputTokens": 500,
+      "cachePercent": 0
+    }
+  },
+  "sources": [
+    {
+      "id": "openai-pricing",
+      "provider": "OpenAI",
+      "title": "OpenAI API pricing",
+      "url": "https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "id": "openai-luna",
+      "provider": "OpenAI",
+      "title": "GPT-6 Luna model page",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+    },
+    {
+      "id": "openai-4o-mini",
+      "provider": "OpenAI",
+      "title": "GPT-4o mini model page",
+      "url": "https://developers.openai.com/api/docs/models/gpt-4o-mini"
+    },
+    {
+      "id": "openai-54-nano",
+      "provider": "OpenAI",
+      "title": "GPT-5.4 nano model page",
+      "url": "https://developers.openai.com/api/docs/models/gpt-5.4-nano"
+    },
+    {
+      "id": "openai-51",
+      "provider": "OpenAI",
+      "title": "GPT-5.1 model page",
+      "url": "https://developers.openai.com/api/docs/models/gpt-5.1"
+    },
+    {
+      "id": "openai-deprecations",
+      "provider": "OpenAI",
+      "title": "OpenAI API deprecations",
+      "url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "id": "anthropic-pricing",
+      "provider": "Anthropic",
+      "title": "Claude Platform pricing",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "id": "google-pricing",
+      "provider": "Google",
+      "title": "Gemini Developer API pricing",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing"
+    },
+    {
+      "id": "xai-pricing",
+      "provider": "xAI",
+      "title": "xAI API pricing",
+      "url": "https://docs.x.ai/developers/pricing"
+    },
+    {
+      "id": "deepseek-pricing",
+      "provider": "DeepSeek",
+      "title": "DeepSeek Models & Pricing",
+      "url": "https://api-docs.deepseek.com/quick_start/pricing/"
+    }
+  ],
   "models": [
     {
       "id": "gpt-6-luna",
       "provider": "OpenAI",
       "name": "gpt-6-luna",
       "tier": "budget",
+      "status": "current",
       "inputPerMillion": 0.1,
       "cachedInputPerMillion": 0.01,
       "outputPerMillion": 0.5,
-      "notes": "Lowest current OpenAI list rate; replaced gpt-5-nano (shut down Dec 11, 2026)"
+      "batchInputPerMillion": 0.05,
+      "batchOutputPerMillion": 0.25,
+      "longContextNote": "Short rates apply up to 272,000 input tokens. Above that, Standard long is $0.20 input and $0.75 output for the whole request.",
+      "sourceIds": ["openai-pricing", "openai-luna"],
+      "checked": "2026-12-27",
+      "notes": "Lowest current OpenAI Standard short rate. Replaced gpt-5-nano, which shut down December 11, 2026. Batch is half of Standard."
     },
     {
       "id": "claude-haiku-5-5",
       "provider": "Anthropic",
       "name": "Claude Haiku 5.5 (≤100K)",
       "tier": "budget",
+      "status": "current",
       "inputPerMillion": 0.1,
       "cachedInputPerMillion": 0.01,
       "outputPerMillion": 0.5,
-      "notes": "Prompts over 100K tokens rise to $0.50 in / $2.50 out for the whole request"
+      "batchInputPerMillion": 0.05,
+      "batchOutputPerMillion": 0.25,
+      "longContextNote": "Prompts over 100,000 tokens rise to $0.50 input and $2.50 output. Batch over 100,000 tokens is $0.25 / $1.25.",
+      "sourceIds": ["anthropic-pricing"],
+      "checked": "2026-12-27",
+      "notes": "Prompts over 100K tokens rise to $0.50 in / $2.50 out for the whole request. Batch is half of the base rate."
     },
     {
       "id": "gpt-4o-mini",
       "provider": "OpenAI",
       "name": "gpt-4o-mini",
       "tier": "budget",
+      "status": "deprecated",
       "inputPerMillion": 0.15,
       "cachedInputPerMillion": 0.075,
       "outputPerMillion": 0.6,
-      "notes": "Deprecated legacy tier; shuts down Jan 14, 2027 (replacement: gpt-6-luna)"
+      "batchInputPerMillion": null,
+      "batchOutputPerMillion": null,
+      "longContextNote": null,
+      "sourceIds": ["openai-4o-mini", "openai-deprecations"],
+      "checked": "2026-12-27",
+      "notes": "Deprecated legacy tier; shuts down January 14, 2027 (replacement: gpt-6-luna). Price read from the model page, not the current flagship pricing table."
     },
     {
       "id": "deepseek-flash-offpeak",
       "provider": "DeepSeek",
       "name": "deepseek-flash (Off-Peak)",
       "tier": "budget",
+      "status": "current",
       "inputPerMillion": 0.15,
       "cachedInputPerMillion": 0.003,
       "outputPerMillion": 0.6,
-      "notes": "Peak hours (01:00–04:00 and 06:00–10:00 UTC, Mon–Fri) double to $0.30 / $1.20"
+      "batchInputPerMillion": null,
+      "batchOutputPerMillion": null,
+      "longContextNote": null,
+      "sourceIds": ["deepseek-pricing"],
+      "checked": "2026-12-27",
+      "notes": "Off-peak cache-miss input. Peak hours (01:00–04:00 and 06:00–10:00 UTC, Monday–Friday, excluding Chinese public holidays) double to $0.30 / $1.20. Cache-hit input is $0.003 off-peak."
     },
     {
       "id": "gpt-5-4-nano",
       "provider": "OpenAI",
       "name": "gpt-5.4-nano",
       "tier": "budget",
+      "status": "deprecated",
       "inputPerMillion": 0.2,
       "cachedInputPerMillion": 0.02,
       "outputPerMillion": 1.25,
-      "notes": "Deprecated; shuts down Apr 1, 2027 (replacement: gpt-6-luna)"
+      "batchInputPerMillion": null,
+      "batchOutputPerMillion": null,
+      "longContextNote": null,
+      "sourceIds": ["openai-54-nano", "openai-deprecations"],
+      "checked": "2026-12-27",
+      "notes": "Deprecated; shuts down April 1, 2027 (replacement: gpt-6-luna). Price read from the model page."
     },
     {
       "id": "gemini-3-5-flash-lite",
       "provider": "Google",
       "name": "gemini-3.5-flash-lite",
       "tier": "budget",
+      "status": "current",
       "inputPerMillion": 0.3,
       "cachedInputPerMillion": 0.03,
       "outputPerMillion": 2.5,
-      "notes": "Free API tier available with rate limits"
+      "batchInputPerMillion": 0.15,
+      "batchOutputPerMillion": 1.25,
+      "longContextNote": null,
+      "sourceIds": ["google-pricing"],
+      "checked": "2026-12-27",
+      "notes": "Paid list rate. Free tier lists input and output as free of charge, with rate limits. Paid Batch API is listed as a 50% cost reduction."
     },
     {
       "id": "gemini-3-8-flash",
       "provider": "Google",
       "name": "gemini-3.8-flash",
       "tier": "budget",
+      "status": "current",
       "inputPerMillion": 0.75,
       "cachedInputPerMillion": 0.075,
       "outputPerMillion": 3.75,
-      "notes": "Promo rate through Dec 31, 2026; rises to $1.50 / $7.50 on Jan 1, 2027"
+      "batchInputPerMillion": 0.375,
+      "batchOutputPerMillion": 1.875,
+      "longContextNote": null,
+      "sourceIds": ["google-pricing"],
+      "checked": "2026-12-27",
+      "notes": "Promo rate through December 31, 2026; rises to $1.50 / $7.50 on January 1, 2027. Free tier lists input and output as free of charge."
+    },
+    {
+      "id": "gpt-6-1-terra",
+      "provider": "OpenAI",
+      "name": "gpt-6.1-terra",
+      "tier": "flagship",
+      "status": "current",
+      "inputPerMillion": 1,
+      "cachedInputPerMillion": 0.05,
+      "outputPerMillion": 5,
+      "batchInputPerMillion": 0.5,
+      "batchOutputPerMillion": 2.5,
+      "longContextNote": "Short rates apply up to 272,000 input tokens. Standard long is $2.00 input and $7.50 output.",
+      "sourceIds": ["openai-pricing"],
+      "checked": "2026-12-27",
+      "notes": "Current OpenAI mid-flagship Standard short rate. Batch is half of Standard."
     },
     {
       "id": "grok-4-3",
       "provider": "xAI",
       "name": "grok-4.3 (<200K)",
       "tier": "flagship",
+      "status": "current",
       "inputPerMillion": 1.25,
       "cachedInputPerMillion": 0.2,
       "outputPerMillion": 2.5,
-      "notes": "1M context window; at or above 200K doubles to $2.50 / $5.00"
+      "batchInputPerMillion": 1,
+      "batchOutputPerMillion": 2,
+      "longContextNote": "At or above 200,000 prompt tokens the whole request is $2.50 input, $0.40 cached, and $5.00 output.",
+      "sourceIds": ["xai-pricing"],
+      "checked": "2026-12-27",
+      "notes": "1M context window; at or above 200K doubles to $2.50 / $5.00. Batch discount is 20%."
     },
     {
       "id": "gpt-5-1",
       "provider": "OpenAI",
       "name": "gpt-5.1",
       "tier": "flagship",
+      "status": "deprecated",
       "inputPerMillion": 1.25,
       "cachedInputPerMillion": 0.125,
       "outputPerMillion": 10,
-      "notes": "Deprecated; shuts down Apr 1, 2027 (replacement: gpt-6.2-sol). gpt-5 already shut down Dec 11, 2026"
+      "batchInputPerMillion": null,
+      "batchOutputPerMillion": null,
+      "longContextNote": null,
+      "sourceIds": ["openai-51", "openai-deprecations"],
+      "checked": "2026-12-27",
+      "notes": "Deprecated; shuts down April 1, 2027 (replacement: gpt-6.2-sol). gpt-5 already shut down December 11, 2026. Price read from the model page."
     },
     {
       "id": "deepseek-v4-pro-peak",
       "provider": "DeepSeek",
       "name": "deepseek-v4-pro (Peak)",
       "tier": "flagship",
+      "status": "current",
       "inputPerMillion": 1.32,
       "cachedInputPerMillion": 0.044,
       "outputPerMillion": 3.96,
-      "notes": "Off-peak drops 50% to $0.66 / $1.98"
+      "batchInputPerMillion": null,
+      "batchOutputPerMillion": null,
+      "longContextNote": null,
+      "sourceIds": ["deepseek-pricing"],
+      "checked": "2026-12-27",
+      "notes": "Peak cache-miss rate. Off-peak drops 50% to $0.66 / $1.98. Cache-hit input is $0.044 peak and $0.022 off-peak."
     },
     {
       "id": "gemini-4-hydrogen",
       "provider": "Google",
       "name": "gemini-4-hydrogen",
       "tier": "flagship",
+      "status": "current",
       "inputPerMillion": 1.5,
       "cachedInputPerMillion": 0.075,
       "outputPerMillion": 7.5,
-      "notes": "1M context; free tier available"
+      "batchInputPerMillion": 0.75,
+      "batchOutputPerMillion": 3.75,
+      "longContextNote": null,
+      "sourceIds": ["google-pricing"],
+      "checked": "2026-12-27",
+      "notes": "1M context; free tier available. Paid Batch API is listed as a 50% cost reduction."
+    },
+    {
+      "id": "gemini-helium",
+      "provider": "Google",
+      "name": "gemini-helium",
+      "tier": "flagship",
+      "status": "current",
+      "inputPerMillion": 1.5,
+      "cachedInputPerMillion": 0.075,
+      "outputPerMillion": 7.5,
+      "batchInputPerMillion": 0.75,
+      "batchOutputPerMillion": 3.75,
+      "longContextNote": null,
+      "sourceIds": ["google-pricing"],
+      "checked": "2026-12-27",
+      "notes": "Same paid list rate as gemini-4-hydrogen on the pricing page read December 27, 2026. Free tier lists input and output as free of charge."
+    },
+    {
+      "id": "gpt-6-2-sol",
+      "provider": "OpenAI",
+      "name": "gpt-6.2-sol",
+      "tier": "flagship",
+      "status": "current",
+      "inputPerMillion": 2,
+      "cachedInputPerMillion": 0.1,
+      "outputPerMillion": 10,
+      "batchInputPerMillion": 1,
+      "batchOutputPerMillion": 5,
+      "longContextNote": "Short rates apply up to 272,000 input tokens. Standard long is $4.00 input and $15.00 output.",
+      "sourceIds": ["openai-pricing"],
+      "checked": "2026-12-27",
+      "notes": "Current OpenAI Sol Standard short rate. Named replacement for gpt-5.1. Batch is half of Standard."
     },
     {
       "id": "gemini-4-neon",
       "provider": "Google",
       "name": "gemini-4-neon",
       "tier": "flagship",
+      "status": "current",
       "inputPerMillion": 3,
       "cachedInputPerMillion": 0.15,
       "outputPerMillion": 15,
-      "notes": "Strong mid-flagship option between Hydrogen and Carbon"
+      "batchInputPerMillion": 1.5,
+      "batchOutputPerMillion": 7.5,
+      "longContextNote": null,
+      "sourceIds": ["google-pricing"],
+      "checked": "2026-12-27",
+      "notes": "Not available on the free tier. Paid Batch API is listed as a 50% cost reduction."
     },
     {
       "id": "grok-4-7",
       "provider": "xAI",
       "name": "grok-4.7 (<200K)",
       "tier": "flagship",
+      "status": "current",
       "inputPerMillion": 2,
       "cachedInputPerMillion": 0.5,
       "outputPerMillion": 6,
-      "notes": "500K context; at or above 200K is $4.00 / $12.00"
+      "batchInputPerMillion": 1.6,
+      "batchOutputPerMillion": 4.8,
+      "longContextNote": "At or above 200,000 prompt tokens the whole request is $4.00 input, $1.00 cached, and $12.00 output. US endpoint is 1.1× global rates.",
+      "sourceIds": ["xai-pricing"],
+      "checked": "2026-12-27",
+      "notes": "500K context; at or above 200K is $4.00 / $12.00. Batch discount is 20%."
     },
     {
       "id": "claude-sonnet-5-5",
       "provider": "Anthropic",
       "name": "Claude Sonnet 5.5",
       "tier": "flagship",
+      "status": "current",
       "inputPerMillion": 2,
       "cachedInputPerMillion": 0.1,
       "outputPerMillion": 10,
-      "notes": "Standard Sonnet workhorse rate"
+      "batchInputPerMillion": 1,
+      "batchOutputPerMillion": 5,
+      "longContextNote": null,
+      "sourceIds": ["anthropic-pricing"],
+      "checked": "2026-12-27",
+      "notes": "Standard Sonnet workhorse rate. Batch is half of the base rate."
     },
     {
       "id": "claude-sonnet-5-6",
       "provider": "Anthropic",
       "name": "Claude Sonnet 5.6",
       "tier": "flagship",
+      "status": "current",
       "inputPerMillion": 2,
       "cachedInputPerMillion": 0.1,
       "outputPerMillion": 10,
-      "notes": "Latest Sonnet generation (Dec 2026)"
+      "batchInputPerMillion": 1,
+      "batchOutputPerMillion": 5,
+      "longContextNote": null,
+      "sourceIds": ["anthropic-pricing"],
+      "checked": "2026-12-27",
+      "notes": "Latest Sonnet generation on the pricing page read December 27, 2026. Batch is half of the base rate."
     },
     {
       "id": "gemini-4-carbon",
       "provider": "Google",
       "name": "gemini-4-carbon",
       "tier": "flagship",
+      "status": "current",
       "inputPerMillion": 4,
       "cachedInputPerMillion": 0.2,
       "outputPerMillion": 20,
-      "notes": "Current rate $4.00 / $20.00 (promo ended Dec 1, 2026; gemini-4-argon retired Dec 15, 2026 and now routes here)"
+      "batchInputPerMillion": 2,
+      "batchOutputPerMillion": 10,
+      "longContextNote": null,
+      "sourceIds": ["google-pricing"],
+      "checked": "2026-12-27",
+      "notes": "Not available on the free tier. Paid rate $4.00 / $20.00."
     },
     {
       "id": "claude-opus-5-5",
       "provider": "Anthropic",
       "name": "Claude Opus 5.5",
       "tier": "flagship",
+      "status": "current",
       "inputPerMillion": 4,
       "cachedInputPerMillion": 0.2,
       "outputPerMillion": 20,
-      "notes": "Top standard Opus tier"
+      "batchInputPerMillion": 2,
+      "batchOutputPerMillion": 10,
+      "longContextNote": null,
+      "sourceIds": ["anthropic-pricing"],
+      "checked": "2026-12-27",
+      "notes": "Standard Opus tier. Batch is half of the base rate."
     },
     {
       "id": "claude-opus-5-6",
       "provider": "Anthropic",
       "name": "Claude Opus 5.6",
       "tier": "flagship",
+      "status": "current",
       "inputPerMillion": 4,
       "cachedInputPerMillion": 0.2,
       "outputPerMillion": 20,
-      "notes": "Latest Opus generation (Dec 2026)"
+      "batchInputPerMillion": 2,
+      "batchOutputPerMillion": 10,
+      "longContextNote": null,
+      "sourceIds": ["anthropic-pricing"],
+      "checked": "2026-12-27",
+      "notes": "Latest Opus generation on the pricing page read December 27, 2026. Batch is half of the base rate."
     }
   ]
 }

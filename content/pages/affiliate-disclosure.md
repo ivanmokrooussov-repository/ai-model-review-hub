@@ -21,16 +21,16 @@ The [Starter Pack](/pack/) is sold by us on Gumroad. That purchase is not a thir
 
 ## AI-assisted content
 
-Guides are prepared with AI assistance and then edited. Prices and plan limits are checked against official vendor pages. We do not publish made-up benchmark scores. The testing process, and what "AI-assisted" means on this site, is described on the [methodology page](/methodology/).
+Guides are prepared with AI assistance and then edited. Prices and plan limits are checked against official vendor pages. We do not publish made-up benchmark scores. What "AI-assisted" means on this site is described on the [methodology page](/methodology/).
 
-Using AI to draft a page, or to run a writing try-out, does not change the affiliate notice above. A commission, if one exists, is about the link. It is not a payment to pretend a test result.
+Using AI to draft a page does not change the affiliate notice above. A commission, if one exists, is about the link. It is not a payment to pretend a test result.
 
 Each guide repeats a short AI-content note near the top so you do not have to come back to this page to find it.
 
 ## Independence
 
-A company does not need an affiliate program to be mentioned. A mention is not a promise that a tool is right for your work. Comments about tone describe our try-outs on the date of the guide. They are not a warranty.
+A company does not need an affiliate program to be mentioned. A mention is not a promise that a tool is right for your work. Plan notes describe the official pages on the date of the guide. They are not a warranty.
 
 ## Questions
 
-This page is a plain-language notice, not a legal opinion. To ask whether a specific link is an affiliate link, use the [Gumroad profile](https://mokrooussov.gumroad.com).
+This page is a plain-language notice, not a legal opinion. To ask whether a specific link is an affiliate link, write to [hello@helmhubtools.com](mailto:hello@helmhubtools.com).

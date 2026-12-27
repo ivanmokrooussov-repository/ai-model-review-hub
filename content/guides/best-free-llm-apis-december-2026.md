@@ -1,16 +1,16 @@
 ---
 title: "Best Free LLM APIs (December 2026)"
 slug: "best-free-llm-apis-december-2026"
-date: "2026-12-19"
+date: "2026-12-27"
 category: "Free Tiers"
-summary: "Which official API pricing pages still list a $0 text tier in December 2026, with the paid list rates beside them. Prices were read on December 19, 2026."
+summary: "Which official API pricing pages list a $0 text tier on December 27, 2026, with the paid list rates beside them."
 ---
 
-**Verdict.** On the official pages read on December 19, 2026, "best free LLM API" means a text API whose own pricing table lists input and output as free of charge. The Gemini API pricing page does that for `gemini-3.5-flash-lite`, `gemini-helium`, and `gemini-4-hydrogen`. The OpenAI, Anthropic, DeepSeek, and xAI text pricing pages read the same day list per-token prices and do not show a $0 public text rate. This is not a quality score.
+**Verdict.** On the official pages read on December 27, 2026, "best free LLM API" means a text API whose own pricing table lists input and output as free of charge. The Gemini API pricing page does that for `gemini-3.5-flash-lite`, `gemini-helium`, `gemini-4-hydrogen`, and `gemini-3.8-flash`. OpenAI, Anthropic, DeepSeek, and xAI do not publish a $0 public text rate for the models compared here. OpenAI's gpt-6-luna page marks Free as not supported. This is not a quality score.
 
-**Disclosure.** Links to OpenAI, Anthropic, Google, xAI, and DeepSeek on this page are citations to pages those companies publish. They are not affiliate links. This site does not add a commission to those prices. The optional [Starter Pack](/pack/) is our own download. The [affiliate disclosure](/affiliate-disclosure/) covers the rest of the site. This page was drafted with AI assistance. Every price below is copied from the linked page, read on December 19, 2026.
+**Disclosure.** Some links may earn us a commission, at no extra cost to you. Guides are drafted with AI assistance and checked against official sources. We do not publish fabricated benchmark scores. See the [affiliate disclosure](/affiliate-disclosure/) and [methodology](/methodology/). Links to OpenAI, Anthropic, Google, xAI, and DeepSeek on this page are citations to pages those companies publish. They are not affiliate links. The optional [Starter Pack](/pack/) is this site's own download. Every price below is copied from the linked page, read on December 27, 2026.
 
-The [best free AI chat](/guides/best-free-ai-chat-options-2026/) guide is a separate November 25, 2026 snapshot of consumer chat apps. This page is only about API pricing pages.
+The [best free AI chat](/guides/best-free-ai-chat-options-2026/) guide is about consumer chat apps. This page is only about API pricing pages.
 
 <table>
   <caption>Checked December 2026</caption>
@@ -70,7 +70,7 @@ The [best free AI chat](/guides/best-free-ai-chat-options-2026/) guide is a sepa
 
 ## How to read "free"
 
-The Gemini rate-limits page, also read on December 19, 2026, says a Free usage tier exists and that limits vary by model. It tells you to view the per-model limits in Google AI Studio. It does not print a requests-per-minute number for `gemini-3.5-flash-lite`. Do not treat the free token price as an unlimited allowance.
+The Gemini pricing page, read on December 27, 2026, says the free tier has limited access to certain models. It does not print a requests-per-minute number for `gemini-3.5-flash-lite`. Check Google AI Studio for the project limit. Do not treat the free token price as an unlimited allowance.
 
 `gemini-3.8-flash` is also marked free of charge on the free tier. Its paid rate on that page is $0.75 input and $3.75 output per million tokens through December 31, 2026, then $1.50 and $7.50 starting January 1, 2027.
 
@@ -85,7 +85,7 @@ For a small paid job of 1,000 requests, each with 1,500 input tokens and 500 out
 - `gemini-3.5-flash-lite` paid: $1.70.
 - `grok-4.3` under 200,000 tokens: $3.125.
 
-## Pages read on December 19, 2026
+## Pages read on December 27, 2026
 
 - [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing)
 - [Gemini API rate limits](https://ai.google.dev/gemini-api/docs/rate-limits)
@@ -94,4 +94,4 @@ For a small paid job of 1,000 requests, each with 1,500 input tokens and 500 out
 - [DeepSeek API pricing](https://api-docs.deepseek.com/quick_start/pricing)
 - [xAI API pricing](https://docs.x.ai/developers/pricing), which says it was last updated December 17, 2026
 
-Related pages on this site: [Claude vs ChatGPT](/guides/claude-vs-chatgpt/), [alternatives to ChatGPT](/guides/alternatives-to-chatgpt/), and the [API cost table](/api-pricing/). The November 25, 2026 article [Cheapest LLM APIs Compared](/guides/cheapest-llm-apis-compared-2026/) is an earlier snapshot. This page does not reuse its prices.
+Related pages on this site: [Claude vs ChatGPT](/guides/claude-vs-chatgpt/), [alternatives to ChatGPT](/guides/alternatives-to-chatgpt/), and the [API cost table](/api-pricing/). The [Cheapest LLM APIs Compared](/guides/cheapest-llm-apis-compared-2026/) guide was rechecked on December 27, 2026 and uses the same official pricing pages.

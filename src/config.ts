@@ -8,13 +8,16 @@ export const siteName = 'AI Model & Tool Review Hub';
 export const siteShortName = 'Review Hub';
 
 export const tagline =
-  'Practical AI model comparisons, transparent API cost math, and tested everyday workflows.';
+  'Practical AI model comparisons, sourced API cost math, and everyday workflow notes.';
 
 export const siteDescription =
   'Practical AI model comparisons, free-tier limits, and transparent API cost math for freelancers and small teams.';
 
-/** Gumroad profile. Used wherever the site used to offer an email address. */
+/** Gumroad profile. Used for the Starter Pack checkout and as a second contact path. */
 export const gumroadProfileUrl = 'https://mokrooussov.gumroad.com';
+
+/** Public contact address for corrections, privacy questions, and citation notes. */
+export const contactEmail = 'hello@helmhubtools.com';
 
 /** Front door for the family of sites. Helm Hub already lists this site. */
 export const helmHubUrl = 'https://helmhubtools.com/';
@@ -76,6 +79,7 @@ export const nav = [
   { href: '/api-pricing/', label: 'API Costs' },
   { href: '/free-tiers/', label: 'Free Tiers' },
   { href: '/capabilities/', label: 'Capabilities' },
+  { href: '/data/', label: 'Data' },
   { href: '/pack/', label: 'Starter Pack' },
   { href: '/about/', label: 'About' },
 ] as const;
@@ -85,6 +89,7 @@ export const footerExplore = [
   { href: '/api-pricing/', label: 'API Cost Table' },
   { href: '/free-tiers/', label: 'Free Tiers' },
   { href: '/capabilities/', label: 'Capabilities' },
+  { href: '/data/', label: 'Downloadable data' },
   { href: '/pack/', label: 'Starter Pack' },
   { href: '/contact/', label: 'Contact' },
 ] as const;

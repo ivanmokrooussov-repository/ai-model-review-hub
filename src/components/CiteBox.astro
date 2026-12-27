@@ -1,0 +1,48 @@
+---
+interface Props {
+  snippet: string;
+  jsonHref: string;
+  csvHref: string;
+  checkedLabel: string;
+}
+
+const { snippet, jsonHref, csvHref, checkedLabel } = Astro.props;
+---
+
+<section class="cite-box" aria-labelledby="cite-heading" data-cite-box>
+  <h2 id="cite-heading">Cite this data</h2>
+  <p>
+    These figures are a dated snapshot of official list prices, checked {checkedLabel}. If a vendor page disagrees,
+    trust the vendor page. Reuse is welcome with attribution.
+  </p>
+  <p class="cite-snippet">
+    <code data-cite-snippet>{snippet}</code>
+  </p>
+  <p class="cite-actions">
+    <button class="reset-btn" type="button" data-copy-cite>Copy citation</button>
+    <a href={jsonHref}>Download JSON</a>
+    <a href={csvHref}>Download CSV</a>
+    <a href="/methodology/">Methodology</a>
+  </p>
+  <p class="fine" data-copy-status hidden>Citation copied.</p>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-cite-box]').forEach((box) => {
+    const button = box.querySelector<HTMLButtonElement>('[data-copy-cite]');
+    const snippet = box.querySelector<HTMLElement>('[data-cite-snippet]');
+    const status = box.querySelector<HTMLElement>('[data-copy-status]');
+    button?.addEventListener('click', async () => {
+      const text = snippet?.textContent?.trim() ?? '';
+      try {
+        await navigator.clipboard.writeText(text);
+        if (status) status.hidden = false;
+      } catch {
+        if (status) {
+          status.hidden = false;
+          status.textContent = 'Copy failed. Select the citation text instead.';
+        }
+      }
+    });
+  });
+</script>

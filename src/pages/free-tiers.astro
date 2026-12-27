@@ -1,24 +1,81 @@
 ---
+import CiteBox from '../components/CiteBox.astro';
+import FaqList from '../components/FaqList.astro';
+import ShareLink from '../components/ShareLink.astro';
 import Base from '../layouts/Base.astro';
-import { formatDate } from '../lib/format';
 import freeTierData from '../data/free-tiers.json';
+import { citeFreeTiers } from '../lib/dataset';
+import { formatDate } from '../lib/format';
+import { breadcrumbJsonLd, faqJsonLd, organizationId } from '../lib/identity';
 
 const checkedLabel = formatDate(new Date(`${freeTierData.checked}T00:00:00Z`));
 const description =
-  'Which major LLM providers offer a real free API tier in late 2026, and what the practical limits look like.';
+  'Which major LLM providers list a free API tier on December 27, 2026, with source links and a downloadable dataset.';
+
+const faqs = [
+  {
+    question: 'Which major provider currently lists a genuine free API tier?',
+    answer:
+      'On the December 27, 2026 reading, Google’s Gemini API pricing page lists input and output as free of charge for models such as gemini-3.5-flash-lite, gemini-4-hydrogen, and gemini-helium, with rate limits.',
+  },
+  {
+    question: 'Does OpenAI give free gpt-6-luna API usage?',
+    answer:
+      'No. The gpt-6-luna model page marks the Free usage tier as not supported. OpenAI’s Free tier is a $100 monthly usage cap for eligible geographies, not a published grant of free Luna tokens.',
+  },
+  {
+    question: 'Do Anthropic, DeepSeek, or xAI publish a free developer API?',
+    answer:
+      'Anthropic’s pricing FAQ says the Claude API has no free tier or self-serve trial. DeepSeek’s pricing page lists paid rates deducted from a balance. Grok’s consumer pricing page marks API access as not included on Free.',
+  },
+];
+
+const sourceById = Object.fromEntries(freeTierData.sources.map((source) => [source.id, source]));
+
+const structuredData = [
+  breadcrumbJsonLd(Astro.site, [
+    { name: 'Home', path: '/' },
+    { name: 'Free API Tiers', path: '/free-tiers/' },
+  ]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: 'Free and entry-level LLM API access',
+    description,
+    url: new URL('/free-tiers/', Astro.site).href,
+    dateModified: freeTierData.checked,
+    creator: { '@id': organizationId(Astro.site) },
+    distribution: [
+      {
+        '@type': 'DataDownload',
+        encodingFormat: 'application/json',
+        contentUrl: new URL('/data/free-tiers.json', Astro.site).href,
+      },
+      {
+        '@type': 'DataDownload',
+        encodingFormat: 'text/csv',
+        contentUrl: new URL('/data/free-tiers.csv', Astro.site).href,
+      },
+    ],
+  },
+  faqJsonLd(faqs),
+];
 ---
 
-<Base title="Free API Tiers Compared" description={description} path="/free-tiers/">
+<Base title="Free API Tiers Compared" description={description} path="/free-tiers/" structuredData={structuredData}>
   <div class="wrap doc">
     <header class="doc-header">
       <p class="eyebrow">Checked {checkedLabel}</p>
       <h1>Free API Tiers Compared</h1>
       <p class="lede">
-        A practical look at which providers actually give you free (or near-free) API access and what the limits are.
-        Rate limits change; always confirm in the provider console for your own project.
+        Direct answer: among the five providers on this page, Google is the one whose official pricing page currently
+        lists input and output as free of charge on a free API tier. The others bill the developer API, or list a usage
+        cap that is not the same as free tokens.
       </p>
+      <ShareLink />
     </header>
 
+    <p class="swipe-hint">Swipe sideways to see every column.</p>
     <div class="table-wrap" tabindex="0">
       <table class="price-table">
         <caption class="sr-only">Free and entry-level API access by provider. Checked {checkedLabel}.</caption>
@@ -30,22 +87,36 @@ const description =
             <th scope="col">Free models</th>
             <th scope="col">Limits</th>
             <th scope="col">Card required?</th>
+            <th scope="col">Source</th>
             <th scope="col">Notes</th>
           </tr>
         </thead>
         <tbody>
           {
-            freeTierData.providers.map((p) => (
-              <tr>
-                <th scope="row">{p.name}</th>
-                <td>{p.hasFreeApi ? 'Yes' : 'No'}</td>
-                <td>{p.summary}</td>
-                <td>{p.freeModels.length ? p.freeModels.join(', ') : 'None'}</td>
-                <td>{p.limits}</td>
-                <td>{typeof p.cardRequired === 'boolean' ? (p.cardRequired ? 'Yes' : 'No') : p.cardRequired}</td>
-                <td>{p.notes}</td>
-              </tr>
-            ))
+            freeTierData.providers.map((p) => {
+              const source = sourceById[p.sourceIds[0]];
+              return (
+                <tr>
+                  <th scope="row">{p.name}</th>
+                  <td>{p.hasFreeApi ? 'Yes' : 'No'}</td>
+                  <td>{p.summary}</td>
+                  <td>{p.freeModels.length ? p.freeModels.join(', ') : 'None listed'}</td>
+                  <td>{p.limits}</td>
+                  <td>{typeof p.cardRequired === 'boolean' ? (p.cardRequired ? 'Yes' : 'No') : p.cardRequired}</td>
+                  <td>
+                    {source ? (
+                      <a href={source.url} rel="noopener noreferrer" target="_blank">
+                        {source.title}
+                        <span class="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    ) : (
+                      '—'
+                    )}
+                  </td>
+                  <td>{p.notes}</td>
+                </tr>
+              );
+            })
           }
         </tbody>
       </table>
@@ -54,14 +125,36 @@ const description =
     <section class="doc-section">
       <h2>Quick takeaways</h2>
       <ul>
-        <li><strong>Google Gemini</strong> currently offers the most useful genuine free API tier among the major providers.</li>
-        <li><strong>OpenAI</strong> has a limited Free usage tier for eligible organizations in allowed geographies.</li>
-        <li><strong>Anthropic</strong>, <strong>DeepSeek</strong>, and <strong>xAI</strong> bill the developer API from prepaid credits; xAI's Tier 0 is a rate-limit tier, not free usage.</li>
+        <li><strong>Google Gemini</strong> currently lists the clearest genuine free API tier among these providers.</li>
+        <li><strong>OpenAI</strong> has a Free usage tier with a $100 monthly cap, but gpt-6-luna is not supported on Free.</li>
+        <li><strong>Anthropic</strong>, <strong>DeepSeek</strong>, and <strong>xAI</strong> bill the developer API. Consumer free chat plans are a different product.</li>
       </ul>
       <p>
-        For the full paid pricing calculator see the <a href="/api-pricing/">API Cost Table</a>.
-        For model capabilities see the <a href="/capabilities/">Capabilities matrix</a>.
+        Paid list prices are on the <a href="/api-pricing/">API Cost Table</a>. Consumer $0 chat plans are in
+        <a href="/guides/best-free-ai-chat-options-2026/">Best free AI chat options</a>.
       </p>
     </section>
+
+    <CiteBox
+      snippet={citeFreeTiers}
+      jsonHref="/data/free-tiers.json"
+      csvHref="/data/free-tiers.csv"
+      checkedLabel={checkedLabel}
+    />
+
+    <section class="doc-section">
+      <h2>Official sources checked {checkedLabel}</h2>
+      <ul>
+        {
+          freeTierData.sources.map((source) => (
+            <li>
+              <a href={source.url}>{source.title}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <FaqList items={faqs} />
   </div>
 </Base>

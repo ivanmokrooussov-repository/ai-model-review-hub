@@ -1,14 +1,14 @@
 ---
 title: "Claude vs ChatGPT"
 slug: "claude-vs-chatgpt"
-date: "2026-12-19"
+date: "2026-12-27"
 category: "Workflows"
-summary: "Claude and ChatGPT compared on the free plan, the first paid plan, and the cheapest text API rate each company listed on December 19, 2026."
+summary: "Claude and ChatGPT compared on the free plan, the first paid plan, and the cheapest text API rate each company listed on December 27, 2026."
 ---
 
 **Verdict.** For a $0 chat app, ChatGPT's pricing page describes unlimited everyday text chats, subject to abuse guardrails. Claude's pricing page describes limited usage every 5 hours and every week, with Sonnet and Haiku included and Opus excluded. For API list price, `gpt-6-luna` on OpenAI's Standard short-context rate and Claude Haiku 5.5 for prompts up to 100,000 tokens both show $0.10 input and $0.50 output per million tokens. On those two rates, neither API is cheaper. This is a plan and price comparison, not a quality score.
 
-**Disclosure.** Links to OpenAI and Anthropic on this page are citations to their pricing pages. They are not affiliate links. The optional [Starter Pack](/pack/) is our own download. See the [affiliate disclosure](/affiliate-disclosure/). This page was drafted with AI assistance. The figures were read on December 19, 2026.
+**Disclosure.** Some links may earn us a commission, at no extra cost to you. Guides are drafted with AI assistance and checked against official sources. We do not publish fabricated benchmark scores. See the [affiliate disclosure](/affiliate-disclosure/) and [methodology](/methodology/). Links to OpenAI and Anthropic on this page are citations to their pricing pages. They are not affiliate links. The optional [Starter Pack](/pack/) is this site's own download. The figures were read on December 27, 2026.
 
 <table>
   <caption>Checked December 2026</caption>
@@ -72,7 +72,7 @@ If the work is ordinary chat rather than an API key, the free-plan rows above ar
 
 More pages: [alternatives to ChatGPT](/guides/alternatives-to-chatgpt/), [best free LLM APIs](/guides/best-free-llm-apis-december-2026/), and the [API cost table](/api-pricing/).
 
-## Pages read on December 19, 2026
+## Pages read on December 27, 2026
 
 - [ChatGPT pricing](https://chatgpt.com/pricing/)
 - [Claude pricing](https://claude.com/pricing)

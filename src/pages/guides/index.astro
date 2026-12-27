@@ -1,6 +1,7 @@
 ---
 import GuideCard from '../../components/GuideCard.astro';
 import Base from '../../layouts/Base.astro';
+import { breadcrumbJsonLd } from '../../lib/identity';
 import { formatDate } from '../../lib/format';
 import { getGuides, guideCategories, guidePath } from '../../lib/guides';
 
@@ -10,7 +11,17 @@ const description =
   'Browse guides on AI email writing, free chat plans, API prices, and how to pick a model for everyday work.';
 ---
 
-<Base title="Guides & Comparisons" description={description} path="/guides/">
+<Base
+  title="Guides & Comparisons"
+  description={description}
+  path="/guides/"
+  structuredData={[
+    breadcrumbJsonLd(Astro.site, [
+      { name: 'Home', path: '/' },
+      { name: 'Guides', path: '/guides/' },
+    ]),
+  ]}
+>
   <div class="wrap doc">
     <header class="doc-header">
       <h1>Guides & Comparisons</h1>

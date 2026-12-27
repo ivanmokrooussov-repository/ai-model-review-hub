@@ -1,63 +1,128 @@
 {
-  "checked": "2026-12-25",
-  "note": "Free and entry-level API access summary. Rate limits change frequently; always check the official provider console for your exact project limits.",
+  "checked": "2026-12-27",
+  "datasetVersion": "2026-12-27",
+  "note": "Free and entry-level API access, copied from official provider pages on December 27, 2026. Rate limits change. Confirm the limit for your own project in the provider console.",
+  "sources": [
+    {
+      "id": "google-pricing",
+      "provider": "Google",
+      "title": "Gemini Developer API pricing",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing"
+    },
+    {
+      "id": "openai-rate-limits",
+      "provider": "OpenAI",
+      "title": "OpenAI API rate limits",
+      "url": "https://developers.openai.com/api/docs/guides/rate-limits"
+    },
+    {
+      "id": "openai-luna",
+      "provider": "OpenAI",
+      "title": "GPT-6 Luna model page",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+    },
+    {
+      "id": "anthropic-pricing",
+      "provider": "Anthropic",
+      "title": "Claude Platform pricing FAQ",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "id": "anthropic-billing",
+      "provider": "Anthropic",
+      "title": "How to pay for Claude API usage",
+      "url": "https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage"
+    },
+    {
+      "id": "xai-billing",
+      "provider": "xAI",
+      "title": "xAI billing, credits and invoices",
+      "url": "https://docs.x.ai/docs/key-information/billing"
+    },
+    {
+      "id": "xai-consumer",
+      "provider": "xAI",
+      "title": "Grok consumer pricing",
+      "url": "https://grok.com/pricing"
+    },
+    {
+      "id": "deepseek-pricing",
+      "provider": "DeepSeek",
+      "title": "DeepSeek Models & Pricing",
+      "url": "https://api-docs.deepseek.com/quick_start/pricing/"
+    },
+    {
+      "id": "deepseek-limits",
+      "provider": "DeepSeek",
+      "title": "DeepSeek rate limits",
+      "url": "https://api-docs.deepseek.com/quick_start/rate_limit"
+    }
+  ],
   "providers": [
     {
       "id": "google",
       "name": "Google (Gemini)",
       "hasFreeApi": true,
-      "summary": "Genuine free tier for several models. No credit card required for free usage.",
+      "summary": "The Gemini API pricing page lists input and output as free of charge on the free tier for several models.",
       "freeModels": [
         "gemini-4-hydrogen",
+        "gemini-helium",
         "gemini-3.8-flash",
-        "gemini-3.5-flash-lite",
-        "gemma-4"
+        "gemini-3.5-flash-lite"
       ],
-      "limits": "Project-specific RPM / TPM / RPD shown in Google AI Studio. Daily quotas reset at midnight Pacific.",
+      "limits": "The pricing page says the free tier has limited access to certain models. It does not print a requests-per-minute number on that page. Check Google AI Studio for the project limit.",
       "cardRequired": false,
-      "notes": "Best practical free API among major providers. Limits vary by project and usage history."
+      "notes": "Free-tier content is marked as used to improve Google products. gemini-4-carbon and gemini-4-neon are marked not available on the free tier. Grounding with Google Search is listed as not available on the free tier for these text models.",
+      "sourceIds": ["google-pricing"],
+      "checked": "2026-12-27"
     },
     {
       "id": "openai",
       "name": "OpenAI",
-      "hasFreeApi": true,
-      "summary": "Limited Free usage tier with $100/month spend cap for eligible organizations in allowed geographies.",
-      "freeModels": [
-        "Limited; many newer flagships not available on Free"
-      ],
-      "limits": "Model-specific. Higher tiers unlock automatically with cumulative credit purchases ($5 → Build, $100 → Launch, etc.).",
-      "cardRequired": "Often required in practice (prepaid balance)",
-      "notes": "Useful for light testing. Check Settings → Organization → Limits for exact numbers."
+      "hasFreeApi": false,
+      "summary": "OpenAI lists a Free usage tier with a $100 monthly usage limit for users in an allowed geography. That $100 figure is a usage cap, not a published grant of free tokens. gpt-6-luna is marked Free: Not supported.",
+      "freeModels": [],
+      "limits": "Paid usage tiers start at Build after $5 in total credit purchases ($500 monthly usage limit). Per-model RPM and TPM are listed for Build, Launch, and Grow.",
+      "cardRequired": "Paid credits are required for models that are not supported on Free",
+      "notes": "Do not treat the Free usage-tier row as a $0 price for gpt-6-luna. ChatGPT Free is a separate consumer plan.",
+      "sourceIds": ["openai-rate-limits", "openai-luna"],
+      "checked": "2026-12-27"
     },
     {
       "id": "xai",
       "name": "xAI (Grok)",
       "hasFreeApi": false,
-      "summary": "No confirmed free API tier. Usage is billed from prepaid credits.",
+      "summary": "The Grok consumer pricing page marks Grok API access as not included on Free and included on Plus. API billing docs describe prepaid credits.",
       "freeModels": [],
-      "limits": "Tier 0 is the default rate-limit tier at $0 cumulative spend, not free usage. Higher rate-limit tiers unlock at $50 / $250 / $1k / $5k cumulative spend.",
+      "limits": "API consumption is deducted from prepaid credits unless monthly invoiced billing is enabled.",
       "cardRequired": "Prepaid credits required",
-      "notes": "Tier 0 only sets the lowest requests-per-second and tokens-per-minute limits. Check the billing page for any credits granted to your account."
+      "notes": "The billing page says the credit balance can include free credits granted to an account. That is not a published $0 API tier.",
+      "sourceIds": ["xai-billing", "xai-consumer"],
+      "checked": "2026-12-27"
     },
     {
       "id": "anthropic",
       "name": "Anthropic (Claude)",
       "hasFreeApi": false,
-      "summary": "No free API tier. Must purchase credits (minimum ~$5).",
+      "summary": "The Claude Platform pricing FAQ says the Claude API has no free tier or self-serve trial, and new accounts do not include free credits.",
       "freeModels": [],
-      "limits": "Starts on paid Start tier (~$500 monthly spend cap). Per-model RPM and TPM published.",
+      "limits": "New organizations start on the Start tier, which has a $500 monthly spend cap. Per-model RPM and TPM are published on the rate-limits page.",
       "cardRequired": true,
-      "notes": "Consumer Free plan exists for chat only, not the developer API."
+      "notes": "Most Console organizations buy prepaid usage credits before calling the API. Claude Max, Ultra, and Team plans can claim monthly API credits. The consumer Free chat plan is not the developer API.",
+      "sourceIds": ["anthropic-pricing", "anthropic-billing"],
+      "checked": "2026-12-27"
     },
     {
       "id": "deepseek",
       "name": "DeepSeek",
       "hasFreeApi": false,
-      "summary": "No free API tier. Prepaid balance required.",
+      "summary": "The DeepSeek pricing page lists paid per-token rates and says usage is deducted from a topped-up or granted balance. It does not list a $0 public text rate.",
       "freeModels": [],
-      "limits": "Concurrency caps only (2,500 for deepseek-flash, 500 for deepseek-v4-pro). No published RPM/TPM.",
+      "limits": "Concurrency caps: 2,500 for deepseek-flash and 500 for deepseek-v4-pro. No published RPM/TPM on the rate-limit page.",
       "cardRequired": true,
-      "notes": "Off-peak pricing (50% discount) is the main cost lever. Free chat app exists separately."
+      "notes": "Off-peak pricing is half of peak. A granted balance, if one exists on an account, is not the same as a published free tier.",
+      "sourceIds": ["deepseek-pricing", "deepseek-limits"],
+      "checked": "2026-12-27"
     }
   ]
 }
